@@ -16,6 +16,6 @@ namespace AlibabaClone.Domain.Aggregates.LocationAggregates
 
         public virtual City City { get; set; }
         public virtual LocationType LocationType { get; set; }
-        public virtual ICollection<TransportationAggregates.Transportation> Transportations { get; set; }
+        //public virtual ICollection<TransportationAggregates.Transportation> Transportations { get; set; }
     }
 }
