@@ -429,9 +429,6 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.Property<Guid>("FromLocationId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("LocationId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<int>("RemainingCapacity")
                         .HasColumnType("int");
 
@@ -458,8 +455,6 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasIndex("CompanyId");
 
                     b.HasIndex("FromLocationId");
-
-                    b.HasIndex("LocationId");
 
                     b.HasIndex("ToLocationId");
 
@@ -720,10 +715,6 @@ namespace AlibabaClone.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AlibabaClone.Domain.Aggregates.LocationAggregates.Location", null)
-                        .WithMany("Transportations")
-                        .HasForeignKey("LocationId");
-
                     b.HasOne("AlibabaClone.Domain.Aggregates.LocationAggregates.Location", "ToLocation")
                         .WithMany()
                         .HasForeignKey("ToLocationId")
@@ -789,11 +780,6 @@ namespace AlibabaClone.Infrastructure.Migrations
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.LocationAggregates.City", b =>
                 {
                     b.Navigation("Locations");
-                });
-
-            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.LocationAggregates.Location", b =>
-                {
-                    b.Navigation("Transportations");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.LocationAggregates.LocationType", b =>
