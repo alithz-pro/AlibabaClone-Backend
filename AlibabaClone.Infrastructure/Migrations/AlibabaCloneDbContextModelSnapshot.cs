@@ -17,6 +17,7 @@ namespace AlibabaClone.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .UseCollation("Persian_100_CI_AI")
                 .HasAnnotation("ProductVersion", "9.0.2")
                 .HasAnnotation("Proxies:ChangeTracking", false)
                 .HasAnnotation("Proxies:CheckEquality", false)
@@ -63,19 +64,9 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.Property<short>("RoleId")
                         .HasColumnType("smallint");
 
-                    b.Property<Guid>("AccountId1")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<short>("RoleId1")
-                        .HasColumnType("smallint");
-
                     b.HasKey("AccountId", "RoleId");
 
-                    b.HasIndex("AccountId1");
-
                     b.HasIndex("RoleId");
-
-                    b.HasIndex("RoleId1");
 
                     b.ToTable("AccountRole", (string)null);
                 });
@@ -269,9 +260,6 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.Property<Guid?>("AccountId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("AccountId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -294,8 +282,6 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AccountId");
-
-                    b.HasIndex("AccountId1");
 
                     b.ToTable("Coupon", (string)null);
                 });
@@ -561,27 +547,15 @@ namespace AlibabaClone.Infrastructure.Migrations
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.AccountRole", b =>
                 {
-                    b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", null)
-                        .WithMany()
-                        .HasForeignKey("AccountId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", "Account")
                         .WithMany()
-                        .HasForeignKey("AccountId1")
+                        .HasForeignKey("AccountId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Role", null)
-                        .WithMany()
-                        .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Role", "Role")
                         .WithMany()
-                        .HasForeignKey("RoleId1")
+                        .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -623,13 +597,9 @@ namespace AlibabaClone.Infrastructure.Migrations
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransactionAggregates.Coupon", b =>
                 {
                     b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", "Account")
-                        .WithMany()
+                        .WithMany("Coupons")
                         .HasForeignKey("AccountId")
                         .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", null)
-                        .WithMany("Coupons")
-                        .HasForeignKey("AccountId1");
 
                     b.Navigation("Account");
                 });
@@ -710,13 +680,13 @@ namespace AlibabaClone.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("AlibabaClone.Domain.Aggregates.LocationAggregates.Location", "FromLocation")
-                        .WithMany()
+                        .WithMany("DepartingTransportations")
                         .HasForeignKey("FromLocationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("AlibabaClone.Domain.Aggregates.LocationAggregates.Location", "ToLocation")
-                        .WithMany()
+                        .WithMany("ArrivingTransportations")
                         .HasForeignKey("ToLocationId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -780,6 +750,13 @@ namespace AlibabaClone.Infrastructure.Migrations
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.LocationAggregates.City", b =>
                 {
                     b.Navigation("Locations");
+                });
+
+            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.LocationAggregates.Location", b =>
+                {
+                    b.Navigation("ArrivingTransportations");
+
+                    b.Navigation("DepartingTransportations");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.LocationAggregates.LocationType", b =>
