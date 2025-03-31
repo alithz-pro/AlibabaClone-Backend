@@ -37,7 +37,7 @@ namespace AlibabaClone.Infrastructure.Configurations.TransactionConfigurations
 
 
             builder.HasOne(c => c.Account)
-                   .WithMany()
+                   .WithMany(a => a.Coupons)
                    .HasForeignKey(c => c.AccountId)
                    .OnDelete(DeleteBehavior.Restrict);
         }
