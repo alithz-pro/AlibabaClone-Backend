@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -28,51 +29,46 @@ namespace AlibabaClone.Infrastructure.Framework.Base
 
         #region [ - Methods - ]
 
-        #region [ - InsertAsync(T_Entity entity) - ]
-        public virtual async Task InsertAsync(T_Entity entity)
+        #region [ - AddAsync(T_Entity entity) - ]
+        public async Task AddAsync(T_Entity entity)
         {
-            await DbContext.AddAsync(entity);
+            await DbSet.AddAsync(entity);
         }
         #endregion
 
-        #region [ - Task<List<T_Entity>> SelectAsync() - ]
-        public virtual async Task<List<T_Entity>> SelectAsync()
+        #region [ - GetAllAsync() - ]
+        public async Task<IEnumerable<T_Entity>> GetAllAsync()
         {
             var entityList = DbSet.ToListAsync();
             return await entityList;
         }
         #endregion
 
-        #region [ - FindByIdAsync(U_PrimaryKey id) - ]
-        public virtual async Task<T_Entity> FindByIdAsync(U_PrimaryKey id)
+        #region [ - GetByIdAsync(U_PrimaryKey id) - ]
+        public async Task<T_Entity?> GetByIdAsync(U_PrimaryKey id)
         {
             return await DbSet.FindAsync(id);
         }
         #endregion
 
+        #region [ - FindAsync(Expression<Func<T_Entity, bool>> predicate) - ]
+        public async Task<IEnumerable<T_Entity>> FindAsync(Expression<Func<T_Entity, bool>> predicate)
+        {
+            return await DbSet.Where(predicate).ToListAsync();
+        }
+        #endregion
+
         #region [ - Update(T_Entity entity) - ]
-        public virtual void Update(T_Entity entity)
+        public void Update(T_Entity entity)
         {
             DbSet.Update(entity);
         }
         #endregion
 
-        #region [ - DeleteAsync(T_Entity entity) - ]
-        public virtual async Task DeleteAsync(T_Entity entity)
+        #region [ - Remove(T_Entity entity) - ]
+        public void Remove(T_Entity entity)
         {
-            if (DbContext.Entry(entity).State == EntityState.Detached)
-            {
-                DbSet.Attach(entity);
-            }
             DbSet.Remove(entity);
-        }
-        #endregion
-
-        #region [ - DeleteAsync(U_PrimaryKey id) - ]
-        public virtual async Task DeleteAsync(U_PrimaryKey id)
-        {
-            var entityToDelete = await DbSet.FindAsync(id);
-            DbSet.Remove(entityToDelete);
         }
         #endregion
 
