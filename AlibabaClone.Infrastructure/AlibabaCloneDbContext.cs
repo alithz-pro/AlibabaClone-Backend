@@ -58,6 +58,7 @@ namespace AlibabaClone.Infrastructure
         #region [ - OnModelCreating(ModelBuilder modelBuilder) - ]
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.UseCollation("Persian_100_CI_AI");
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AlibabaCloneDbContext).Assembly);
             base.OnModelCreating(modelBuilder);
         }
