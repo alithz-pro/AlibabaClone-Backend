@@ -16,15 +16,23 @@ namespace AlibabaClone.Infrastructure.Configurations.AccountConfigurations
             builder.ToTable("AccountRole");
             builder.HasKey(ar => new { ar.AccountId, ar.RoleId });
 
-            builder.HasOne<Account>()
-                   .WithMany()
-                   .HasForeignKey(ar => ar.AccountId)
-                   .OnDelete(DeleteBehavior.Restrict);
+            //builder.HasOne<Account>()
+            //       .WithMany()
+            //       .HasForeignKey(ar => ar.AccountId)
+            //       .OnDelete(DeleteBehavior.Restrict);
 
-            builder.HasOne<Role>()
+            //builder.HasOne<Role>()
+            //       .WithMany()
+            //       .HasForeignKey(ar => ar.RoleId)
+            //       .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(ar => ar.Account)
+                    .WithMany()
+                    .HasForeignKey(ar => ar.AccountId);
+            
+            builder.HasOne(ar => ar.Role)
                    .WithMany()
-                   .HasForeignKey(ar => ar.RoleId)
-                   .OnDelete(DeleteBehavior.Restrict);
+                   .HasForeignKey(ar => ar.RoleId);
         }
     }
 }
