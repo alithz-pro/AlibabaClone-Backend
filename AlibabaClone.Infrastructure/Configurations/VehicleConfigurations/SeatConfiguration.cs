@@ -13,7 +13,6 @@ namespace AlibabaClone.Infrastructure.Configurations.VehicleConfigurations
     {
         public void Configure(EntityTypeBuilder<Seat> builder)
         {
-            builder.ToTable("Seat");
             builder.HasKey(s => s.Id);
 
             builder.Property(s => s.VehicleId)

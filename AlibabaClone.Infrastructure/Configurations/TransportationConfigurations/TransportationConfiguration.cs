@@ -13,7 +13,6 @@ namespace AlibabaClone.Infrastructure.Configurations.TransportationConfiguration
     {
         public void Configure(EntityTypeBuilder<Transportation> builder)
         {
-            builder.ToTable("Transportation");
             builder.HasKey(t => t.Id);
 
             builder.Property(t => t.FromLocationId)
@@ -32,7 +31,7 @@ namespace AlibabaClone.Infrastructure.Configurations.TransportationConfiguration
                    .IsRequired();
 
             builder.Property(t => t.EndDateTime)
-                   .IsRequired();
+                   .IsRequired(false);
 
             builder.Property(t => t.SerialNumber)
                    .IsRequired()

@@ -13,7 +13,6 @@ namespace AlibabaClone.Infrastructure.Configurations.TransactionConfigurations
     {
         public void Configure(EntityTypeBuilder<Coupon> builder)
         {
-            builder.ToTable("Coupon");
             builder.HasKey(c => c.Id);
 
             builder.Property(c => c.Code)
