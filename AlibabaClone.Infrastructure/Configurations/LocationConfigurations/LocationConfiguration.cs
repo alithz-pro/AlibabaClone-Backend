@@ -13,7 +13,6 @@ namespace AlibabaClone.Infrastructure.Configurations.LocationConfigurations
     {
         public void Configure(EntityTypeBuilder<Location> builder)
         {
-            builder.ToTable("Location");
             builder.HasKey(l => l.Id);
 
             builder.Property(l => l.Title)

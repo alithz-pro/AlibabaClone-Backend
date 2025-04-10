@@ -13,7 +13,6 @@ namespace AlibabaClone.Infrastructure.Configurations.AccountConfigurations
     {
         public void Configure(EntityTypeBuilder<Role> builder)
         {
-            builder.ToTable("Role");
             builder.HasKey(r => r.Id);
             builder.Property(r => r.Id)
                    .ValueGeneratedOnAdd();
