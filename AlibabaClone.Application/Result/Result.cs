@@ -43,7 +43,6 @@ namespace AlibabaClone.Application.Result
         #endregion
 
         #endregion
-
     }
 }
 
