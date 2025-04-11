@@ -15,6 +15,8 @@ using AlibabaClone.Infrastructure.Services.TransportationServices;
 using AlibabaClone.Infrastructure.Services.VehicleServices;
 using Microsoft.EntityFrameworkCore;
 using AlibabaClone.Application.Mappers.Profiles;
+using AlibabaClone.Application.Interfaces;
+using AlibabaClone.Application.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,9 +30,8 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<AlibabaCloneDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Development")));
 
-#region [ - DI - ]
+#region [ - Repositories - ]
 
-// Register Repositories
 builder.Services.AddScoped<IAccountRepository, AccountRepository>();
 builder.Services.AddScoped<IGenderRepository, GenderRepository>();
 builder.Services.AddScoped<IPersonRepository, PersonRepository>();
@@ -52,8 +53,18 @@ builder.Services.AddScoped<ISeatRepository, SeatRepository>();
 builder.Services.AddScoped<IVehicleRepository, VehicleRepository>();
 builder.Services.AddScoped<IVehicleTypeRepository, VehicleTypeRepository>();
 
-//Register Unit of Work
+#endregion
+
+#region [ - Unit of Work - ]
+
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+#endregion
+
+#region [ - Services - ]
+
+builder.Services.AddScoped<ITransportationService, TransportationService>();
+builder.Services.AddScoped<ICityService, CityService>();
 
 #endregion
 
