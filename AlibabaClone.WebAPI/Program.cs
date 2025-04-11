@@ -14,6 +14,7 @@ using AlibabaClone.Infrastructure.Services.TransactionServices;
 using AlibabaClone.Infrastructure.Services.TransportationServices;
 using AlibabaClone.Infrastructure.Services.VehicleServices;
 using Microsoft.EntityFrameworkCore;
+using AlibabaClone.Application.Mappers.Profiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -54,6 +55,10 @@ builder.Services.AddScoped<IVehicleTypeRepository, VehicleTypeRepository>();
 //Register Unit of Work
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
+#endregion
+
+#region [ - AutoMapper - ]
+builder.Services.AddAutoMapper(typeof(MappingProfile));
 #endregion
 
 var app = builder.Build();
