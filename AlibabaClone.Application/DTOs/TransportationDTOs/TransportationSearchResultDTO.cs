@@ -13,7 +13,7 @@ namespace AlibabaClone.Application.DTOs.TransportationDTOs
         public required string FromLocationTitle { get; set; }
         public required string ToLocationTitle { get; set; }
         public required string FromCityTitle { get; set; }
-        public required string TOCityTitle { get; set; }
+        public required string ToCityTitle { get; set; }
         public DateTime SatrtDateTime { get; set; }
         public DateTime? EndtDateTime { get; set; }
         public decimal Price { get; set; }
