@@ -28,7 +28,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<AlibabaCloneDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("Development")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Development-2")));
 
 #region [ - Repositories - ]
 
