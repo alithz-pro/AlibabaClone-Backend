@@ -53,7 +53,7 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.HasIndex("PersonId");
 
-                    b.ToTable("Account", (string)null);
+                    b.ToTable("Accounts");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.AccountRole", b =>
@@ -68,7 +68,7 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("AccountRole", (string)null);
+                    b.ToTable("AccountRoles");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.Gender", b =>
@@ -89,7 +89,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasIndex("Title")
                         .IsUnique();
 
-                    b.ToTable("Gender", (string)null);
+                    b.ToTable("Genders");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.Person", b =>
@@ -142,7 +142,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasIndex("IdNumber")
                         .IsUnique();
 
-                    b.ToTable("Person", (string)null);
+                    b.ToTable("People");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.Role", b =>
@@ -163,7 +163,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasIndex("Title")
                         .IsUnique();
 
-                    b.ToTable("Role", (string)null);
+                    b.ToTable("Roles");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.CompanyAggregates.Company", b =>
@@ -182,7 +182,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasIndex("Title")
                         .IsUnique();
 
-                    b.ToTable("Company", (string)null);
+                    b.ToTable("Companies");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.LocationAggregates.City", b =>
@@ -201,7 +201,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasIndex("Title")
                         .IsUnique();
 
-                    b.ToTable("City", (string)null);
+                    b.ToTable("Cities");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.LocationAggregates.Location", b =>
@@ -227,7 +227,7 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.HasIndex("LocationTypeId");
 
-                    b.ToTable("Location", (string)null);
+                    b.ToTable("Locations");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.LocationAggregates.LocationType", b =>
@@ -248,7 +248,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasIndex("Title")
                         .IsUnique();
 
-                    b.ToTable("LocationType", (string)null);
+                    b.ToTable("LocationTypes");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransactionAggregates.Coupon", b =>
@@ -283,7 +283,7 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.HasIndex("AccountId");
 
-                    b.ToTable("Coupon", (string)null);
+                    b.ToTable("Coupons");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransactionAggregates.Transaction", b =>
@@ -319,7 +319,7 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.HasIndex("TicketId");
 
-                    b.ToTable("Transaction", (string)null);
+                    b.ToTable("Transactions");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.Ticket", b =>
@@ -372,7 +372,7 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.HasIndex("TravelerId");
 
-                    b.ToTable("Ticket", (string)null);
+                    b.ToTable("Tickets");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.TicketStatus", b =>
@@ -394,7 +394,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasIndex("Title")
                         .IsUnique();
 
-                    b.ToTable("TicketStatus", (string)null);
+                    b.ToTable("TicketStatuses");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.Transportation", b =>
@@ -409,7 +409,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.Property<Guid>("CompanyId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime>("EndDateTime")
+                    b.Property<DateTime?>("EndDateTime")
                         .HasColumnType("datetime2");
 
                     b.Property<Guid>("FromLocationId")
@@ -446,7 +446,7 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.HasIndex("VehicleId");
 
-                    b.ToTable("Transportation", (string)null);
+                    b.ToTable("Transportations");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.VehicleAggregates.Seat", b =>
@@ -477,7 +477,7 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.HasIndex("VehicleId");
 
-                    b.ToTable("Seat", (string)null);
+                    b.ToTable("Seats");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.VehicleAggregates.Vehicle", b =>
@@ -509,7 +509,7 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.HasIndex("VehicleTypeId");
 
-                    b.ToTable("Vehicle", (string)null);
+                    b.ToTable("Vehicles");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.VehicleAggregates.VehicleType", b =>
@@ -531,7 +531,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasIndex("Id")
                         .IsUnique();
 
-                    b.ToTable("VehicleType", (string)null);
+                    b.ToTable("VehicleTypes");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", b =>
