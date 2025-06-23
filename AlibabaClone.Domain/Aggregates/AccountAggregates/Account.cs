@@ -10,7 +10,7 @@ namespace AlibabaClone.Domain.Aggregates.AccountsAggregates
     {
         public Account() {   }
 
-        public Guid PersonId { get; set; }
+        public Guid? PersonId { get; set; }
         public required string PhoneNumber { get; set; }
         public required string Password { get; set; }
         public string? Email { get; set; }
