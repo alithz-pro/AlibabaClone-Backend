@@ -17,7 +17,7 @@ namespace AlibabaClone.Infrastructure.Services.AccountsServices
     {
         #region [ - Ctor - ]
         public AccountRepository(AlibabaCloneDbContext alibabaCloneDbContext) : base(alibabaCloneDbContext) { }
-
+        #endregion
 
         #region [ - Methods - ]
 
@@ -36,8 +36,6 @@ namespace AlibabaClone.Infrastructure.Services.AccountsServices
 
             return account;
         }
-        #endregion
-
         #endregion
 
         #endregion
