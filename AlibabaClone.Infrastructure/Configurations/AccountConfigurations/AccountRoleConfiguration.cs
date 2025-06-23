@@ -26,12 +26,14 @@ namespace AlibabaClone.Infrastructure.Configurations.AccountConfigurations
             //       .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(ar => ar.Account)
-                    .WithMany()
-                    .HasForeignKey(ar => ar.AccountId);
+                    .WithMany(a => a.AccountRoles)
+                    .HasForeignKey(ar => ar.AccountId)
+                    .OnDelete(DeleteBehavior.Restrict);
             
             builder.HasOne(ar => ar.Role)
                    .WithMany()
-                   .HasForeignKey(ar => ar.RoleId);
+                   .HasForeignKey(ar => ar.RoleId)
+                   .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
