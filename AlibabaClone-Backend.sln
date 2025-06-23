@@ -11,13 +11,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "03_DomainLayer", "03_Domain
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "04_InfrastructureLayer", "04_InfrastructureLayer", "{166532FF-659E-4535-A647-1A6D1B9280EA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlibabaClone.WebAPI", "AlibabaClone.WebAPI\AlibabaClone.WebAPI.csproj", "{F43F7EFA-4F86-4452-966C-4D28182AC23D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlibabaClone.WebAPI", "AlibabaClone.WebAPI\AlibabaClone.WebAPI.csproj", "{F43F7EFA-4F86-4452-966C-4D28182AC23D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlibabaClone.Application", "AlibabaClone.Application\AlibabaClone.Application.csproj", "{53A86577-7AC4-4C27-ADD5-74B1661EEA7C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlibabaClone.Application", "AlibabaClone.Application\AlibabaClone.Application.csproj", "{53A86577-7AC4-4C27-ADD5-74B1661EEA7C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlibabaClone.Domain", "AlibabaClone.Domain\AlibabaClone.Domain.csproj", "{534E092E-3ADB-4DC2-85AD-2437715A1CBE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlibabaClone.Domain", "AlibabaClone.Domain\AlibabaClone.Domain.csproj", "{534E092E-3ADB-4DC2-85AD-2437715A1CBE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlibabaClone.Infrastructure", "AlibabaClone.Infrastructure\AlibabaClone.Infrastructure.csproj", "{25CBAFFD-1BC0-4738-87BA-EF7503768335}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AlibabaClone.Infrastructure", "AlibabaClone.Infrastructure\AlibabaClone.Infrastructure.csproj", "{25CBAFFD-1BC0-4738-87BA-EF7503768335}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
