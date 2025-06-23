@@ -24,8 +24,8 @@ namespace AlibabaClone.WebAPI.Controllers
         #region [ - Actions - ]
 
         #region [ - SearchTransportations([FromQuery] TransportationSearchRequestDTO searchRequest) - ]
-        [HttpGet("search")]
-        public async Task<IActionResult> SearchTransportations([FromQuery] TransportationSearchRequestDTO searchRequest)
+        [HttpPost("search")]
+        public async Task<IActionResult> SearchTransportations([FromBody] TransportationSearchRequestDTO searchRequest)
         {
             if (searchRequest == null)
             {
@@ -34,7 +34,7 @@ namespace AlibabaClone.WebAPI.Controllers
             var result = await _transportationService.SearchTransportationsAsync(searchRequest);
             if (result.IsSuccess)
             {
-                return Ok(result);
+                return Ok(result.Data);
             }
             return result.Status switch
             {
