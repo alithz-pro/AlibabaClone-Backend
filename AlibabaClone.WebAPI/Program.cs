@@ -65,6 +65,7 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 builder.Services.AddScoped<ITransportationService, TransportationService>();
 builder.Services.AddScoped<ICityService, CityService>();
+builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
 #endregion
 

@@ -9,12 +9,14 @@ namespace AlibabaClone.Application.DTOs.AccountDTOs
 {
     public class RegisterRequestDTO
     {
+        public required Guid Id { get; set; }
+
         [Required(ErrorMessage = "Phone number is required")]
         [Phone(ErrorMessage = "Phone number format is invalid")]
         public required string PhoneNumber { get; set; }
 
         [Required(ErrorMessage = "Password is required")]
-        [MinLength(6, ErrorMessage = "Password must be at least 6 characters")]
+        [MinLength(8, ErrorMessage = "Password must be at least 8 characters")]
         public required string Password { get; set; }
 
         [Compare("Password", ErrorMessage = "Passwords do not match")]
