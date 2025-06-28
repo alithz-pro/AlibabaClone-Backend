@@ -17,6 +17,9 @@ using Microsoft.EntityFrameworkCore;
 using AlibabaClone.Application.Mappers.Profiles;
 using AlibabaClone.Application.Interfaces;
 using AlibabaClone.Application.Services;
+using AlibabaClone.WebAPI.Authentication;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -65,6 +68,7 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 builder.Services.AddScoped<ITransportationService, TransportationService>();
 builder.Services.AddScoped<ICityService, CityService>();
+builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
 #endregion
 
@@ -84,6 +88,32 @@ builder.Services.AddCors(options =>
 });
 #endregion
 
+#region [ - JWT - ]
+builder.Services.AddScoped<IJWTGenerator, JWTGenerator>();
+builder.Services.Configure<JWTSettings>(builder.Configuration.GetSection("JWT"));
+
+var jWTSetting = builder.Configuration.GetSection("JWT").Get<JWTSettings>();
+builder.Services.AddAuthentication("Bearer")
+    .AddJwtBearer("Bearer", options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = jWTSetting.Issuer,
+
+            ValidateAudience = true,
+            ValidAudience = jWTSetting.Audience,
+
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jWTSetting.Key)),
+
+            ValidateLifetime = true,
+            ClockSkew = TimeSpan.Zero
+        };
+    });
+builder.Services.AddAuthorization();
+#endregion
+
 var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -94,6 +124,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

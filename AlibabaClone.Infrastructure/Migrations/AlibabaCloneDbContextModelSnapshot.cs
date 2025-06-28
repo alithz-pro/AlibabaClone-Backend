@@ -38,10 +38,10 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.Property<string>("Password")
                         .IsRequired()
-                        .HasMaxLength(63)
-                        .HasColumnType("nvarchar(63)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
-                    b.Property<Guid>("PersonId")
+                    b.Property<Guid?>("PersonId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("PhoneNumber")
@@ -538,8 +538,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Person", "Person")
                         .WithMany("Accounts")
                         .HasForeignKey("PersonId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Person");
                 });
@@ -547,15 +546,15 @@ namespace AlibabaClone.Infrastructure.Migrations
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.AccountRole", b =>
                 {
                     b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", "Account")
-                        .WithMany()
+                        .WithMany("AccountRoles")
                         .HasForeignKey("AccountId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Role", "Role")
                         .WithMany()
                         .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Account");
@@ -729,6 +728,8 @@ namespace AlibabaClone.Infrastructure.Migrations
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", b =>
                 {
+                    b.Navigation("AccountRoles");
+
                     b.Navigation("BoughtTickets");
 
                     b.Navigation("Coupons");
