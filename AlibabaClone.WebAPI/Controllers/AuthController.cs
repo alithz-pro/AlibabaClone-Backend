@@ -25,6 +25,7 @@ namespace AlibabaClone.WebAPI.Controllers
         #region [ - Actions - ]
 
         #region [ - Register(RegisterRequestDTO registerRequest) - ]
+        [HttpPost("register")]
         public async Task<IActionResult> Register(RegisterRequestDTO registerRequest)
         {
             var result = await _authenticationService.RegisterAsync(registerRequest);
@@ -47,6 +48,7 @@ namespace AlibabaClone.WebAPI.Controllers
         #endregion
 
         #region [ - Login(LoginRequestDTO loginRequest) - ]
+        [HttpPost("login")]
         public async Task<IActionResult> Login(LoginRequestDTO loginRequest)
         {
             var result = await _authenticationService.LoginAsync(loginRequest);
