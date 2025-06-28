@@ -72,7 +72,7 @@ namespace AlibabaClone.Application.Services
             {
                 Id = registerRequest.Id,
                 PhoneNumber = registerRequest.PhoneNumber,
-                Password = registerRequest.Password,
+                Password = PasswordHasher.HashPassword(registerRequest.Password),
                 Roles = new List<string> {"User"}
             };
 
