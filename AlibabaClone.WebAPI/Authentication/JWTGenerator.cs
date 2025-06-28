@@ -1,5 +1,6 @@
 ﻿using AlibabaClone.Application.DTOs.AccountDTOs;
 using AlibabaClone.Domain.Aggregates.AccountsAggregates;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -10,9 +11,9 @@ namespace AlibabaClone.WebAPI.Authentication
     public class JWTGenerator : IJWTGenerator
     {
         #region [ - Ctor - ]
-        public JWTGenerator(JWTSettings jWTSettings)
+        public JWTGenerator(IOptions<JWTSettings> jWTSettings)
         {
-            _jWTSettings = jWTSettings;
+            _jWTSettings = jWTSettings.Value;
         }
         #endregion
 
