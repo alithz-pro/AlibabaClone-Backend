@@ -16,22 +16,38 @@ namespace AlibabaClone.Infrastructure.Configurations.TransactionConfigurations
             builder.HasKey(c => c.Id);
 
             builder.Property(c => c.Code)
+                   .IsRequired()
+                   .HasMaxLength(100);
+            builder.HasIndex(c => c.Code)
+                   .IsUnique(true);
+
+            builder.Property(c => c.MaxDiscountAmount)
+                   .HasColumnType("decimal(18,2)")
                    .IsRequired();
 
-            builder.Property(c => c.Percentage)
-                   .IsRequired();
-
-            builder.Property(c => c.MaxDiscount)
-                .IsRequired()
-                .HasColumnType("decimal(18,2)");
+            builder.Property(c => c.DiscountPercentage)
+                   .HasColumnType("decimal(18,2)")
+                   .IsRequired(false);
 
             builder.Property(c => c.MinBaseAmount)
                    .IsRequired()
                    .HasColumnType("decimal(18,2)");
 
+            builder.Property(c => c.ExpiryDate)
+                   .IsRequired();
+
+            builder.Property(c => c.MaxUsages)
+                   .IsRequired();
+
+            builder.Property(c => c.MaxUsagesPerAccount)
+                   .IsRequired();
+
+            builder.Property(c => c.IsActive)
+                   .IsRequired();
+
             builder.Property(c => c.Description)
                 .IsRequired()
-                .HasMaxLength(255)
+                .HasMaxLength(512)
                 .IsUnicode(false);
 
 

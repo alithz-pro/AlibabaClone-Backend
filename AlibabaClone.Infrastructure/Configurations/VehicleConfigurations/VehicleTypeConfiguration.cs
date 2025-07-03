@@ -19,8 +19,7 @@ namespace AlibabaClone.Infrastructure.Configurations.VehicleConfigurations
 
             builder.Property(vt => vt.Title)
                    .IsRequired()
-                   .HasMaxLength(63)
-                   .IsUnicode(false);
+                   .HasMaxLength(64);
             builder.HasIndex(vt => vt.Id)
                    .IsUnique();
         }

@@ -15,17 +15,17 @@ namespace AlibabaClone.Infrastructure.Configurations.TransportationConfiguration
         {
             builder.HasKey(t => t.Id);
 
-            builder.Property(t => t.TransportationId)
+            builder.Property(t => t.TicketOrderId)
                    .IsRequired();
 
             builder.Property(t => t.SeatId)
                    .IsRequired();
 
-            builder.Property(t => t.BuyerId)
-                   .IsRequired();
-
             builder.Property(t => t.TravelerId)
                    .IsRequired();
+
+            builder.Property(t => t.CanceledAt)
+                   .IsRequired(false);
 
             builder.Property(t => t.CompanionId)
                    .IsRequired(false);
@@ -35,28 +35,25 @@ namespace AlibabaClone.Infrastructure.Configurations.TransportationConfiguration
 
             builder.Property(t => t.SerialNumber)
                    .IsRequired()
-                   .HasMaxLength(255)
+                   .HasMaxLength(64)
                    .IsUnicode(false);
+            builder.HasIndex(t => t.SerialNumber)
+                   .IsUnique();
 
             builder.Property(t => t.Description)
                 .IsRequired()
-                .HasMaxLength(255)
+                .HasMaxLength(256)
                 .IsUnicode(false);
 
 
-            builder.HasOne(t => t.Transportation)
-                   .WithMany(tr => tr.Tickets)
-                   .HasForeignKey(t => t.TransportationId)
+            builder.HasOne(t => t.TicketOrder)
+                   .WithMany(to => to.Tickets)
+                   .HasForeignKey(t => t.TicketOrderId)
                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(t => t.Seat)
                    .WithMany(s => s.Tickets)
                    .HasForeignKey(t => t.SeatId)
-                   .OnDelete(DeleteBehavior.Restrict);
-
-            builder.HasOne(t => t.Buyer)
-                   .WithMany(a => a.BoughtTickets)
-                   .HasForeignKey(t => t.BuyerId)
                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(t => t.Traveler)
