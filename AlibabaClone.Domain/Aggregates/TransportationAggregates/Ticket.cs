@@ -22,7 +22,7 @@ namespace AlibabaClone.Domain.Aggregates.TransportationAggregates
         public string SerialNumber { get; set; }
         public string? Description { get; set; }
 
-        public virtual TicketOrder Transportation { get; set; }
+        public virtual TicketOrder TicketOrder { get; set; }
         public virtual Seat Seat { get; set; }
         public virtual Person Traveler { get; set; }
         public virtual Person? Companion { get; set; }

@@ -1,17 +1,17 @@
 ﻿using AlibabaClone.Domain.Aggregates.AccountsAggregates;
+using AlibabaClone.Domain.Aggregates.TransactionAggregates;
 using AlibabaClone.Domain.Framework.Base;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Transactions;
 
 namespace AlibabaClone.Domain.Aggregates.TransportationAggregates
 {
     public class TicketOrder : Entity<Guid>
     {
-        public Guid TransportaionId { get; set; }
+        public Guid TransportationId { get; set; }
         public Guid BuyerId { get; set; }
         public Guid TransactionId { get; set; }
         public DateTime CreatedAt { get; set; }

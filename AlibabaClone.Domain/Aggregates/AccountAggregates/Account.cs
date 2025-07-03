@@ -26,6 +26,7 @@ namespace AlibabaClone.Domain.Aggregates.AccountsAggregates
         public virtual ICollection<AccountRole> AccountRoles { get; set; }
         public virtual ICollection<TicketOrder>? BoughtTicketOrders { get; set; }
         public virtual ICollection<Coupon>? Coupons { get; set; }
+        public virtual ICollection<Person> CreatedPeople { get; set; }
 
 
         public void Deposit(decimal amount)

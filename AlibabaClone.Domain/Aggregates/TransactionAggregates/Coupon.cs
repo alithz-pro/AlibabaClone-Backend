@@ -17,10 +17,13 @@ namespace AlibabaClone.Domain.Aggregates.TransactionAggregates
         public string? Description { get; set; }
         public int MaxUsages { get; set; }
         public int MaxUsagesPerAccount { get; set; }
+        public DateTime ExpiryDate { get; set; }
         public Guid? AccountId { get; set; }
         public bool IsActive { get; set; } = true;
 
         public virtual ICollection<Transaction> Transactions { get; set; }
         public virtual AccountsAggregates.Account? Account { get; set; }
+
+        public bool IsExpired() => ExpiryDate < DateTime.UtcNow;
     }
 }
