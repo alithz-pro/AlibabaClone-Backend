@@ -9,5 +9,7 @@ namespace AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountRepositor
 {
     public interface IAccountRepository : IRepository<Account, Guid>
     {
+        Task<Account> GetByPhoneNumberAsync(string phoneNumber);
+        Task AddAccountRoleAsync(AccountRole accountRole);
     }
 }

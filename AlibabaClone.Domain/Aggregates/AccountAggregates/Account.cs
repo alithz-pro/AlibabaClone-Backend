@@ -10,12 +10,13 @@ namespace AlibabaClone.Domain.Aggregates.AccountsAggregates
     {
         public Account() {   }
 
-        public Guid PersonId { get; set; }
+        public Guid? PersonId { get; set; }
         public required string PhoneNumber { get; set; }
         public required string Password { get; set; }
         public string? Email { get; set; }
 
         public virtual Person? Person { get; set; }
+        public virtual ICollection<AccountRole> AccountRoles { get; set; }
         public virtual ICollection<TransportationAggregates.Ticket>? BoughtTickets { get; set; }
         public virtual ICollection<TransactionAggregates.Coupon>? Coupons { get; set; }
     }

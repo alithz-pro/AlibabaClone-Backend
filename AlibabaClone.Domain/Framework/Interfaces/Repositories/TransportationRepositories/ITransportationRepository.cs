@@ -9,5 +9,11 @@ namespace AlibabaClone.Domain.Framework.Interfaces.Repositories.TransportationRe
 {
     public interface ITransportationRepository : IRepository<Transportation, Guid>
     {
+        Task<IEnumerable<Transportation>> SearchTransportationsAsync(
+        short? vehicleTypeId,
+        Guid? fromCityId,
+        Guid? toCityId,
+        DateTime? startDate,
+        DateTime? endDate);
     }
 }

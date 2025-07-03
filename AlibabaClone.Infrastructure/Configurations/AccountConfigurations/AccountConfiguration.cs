@@ -21,7 +21,7 @@ namespace AlibabaClone.Infrastructure.Configurations.AccountConfigurations
 
             builder.Property(a => a.Password)
                    .IsRequired()
-                   .HasMaxLength(63);
+                   .HasMaxLength(255);
 
 
             builder.Property(a => a.Email)
