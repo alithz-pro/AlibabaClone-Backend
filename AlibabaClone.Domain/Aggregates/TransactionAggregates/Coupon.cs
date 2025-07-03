@@ -11,7 +11,7 @@ namespace AlibabaClone.Domain.Aggregates.TransactionAggregates
         public Coupon() {    }
 
         public string Code { get; set; }
-        public decimal DiscountPercentage { get; set; }
+        public decimal? DiscountPercentage { get; set; }
         public decimal MaxDiscountAmount { get; set; }
         public decimal MinBaseAmount { get; set; }
         public string? Description { get; set; }
