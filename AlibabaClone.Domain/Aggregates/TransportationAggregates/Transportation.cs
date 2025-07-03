@@ -17,7 +17,10 @@ namespace AlibabaClone.Domain.Aggregates.TransportationAggregates
         public DateTime StartDateTime { get; set; }
         public DateTime? EndDateTime { get; set; }
         public string SerialNumber { get; protected set; }
-        public int RemainingCapacity { get; protected set; }
+        public int RemainingCapacity =>
+            Vehicle.Capacity - TicketOrders?
+            .SelectMany(to => to.Tickets)
+            .Count(t => t.TicketStatusId == 1) ?? 0;
         public decimal BasePrice { get; set; }
         public decimal? VIPPrice { get; set; }
 
@@ -25,6 +28,6 @@ namespace AlibabaClone.Domain.Aggregates.TransportationAggregates
         public virtual LocationAggregates.Location ToLocation { get; set; }
         public virtual CompanyAggregates.Company Company { get; set; }
         public virtual VehicleAggregates.Vehicle Vehicle { get; set; }
-        public virtual ICollection<Ticket> Tickets { get; set; }
+        public virtual ICollection<TicketOrder> TicketOrders { get; set; }
     }
 }

@@ -11,12 +11,16 @@ namespace AlibabaClone.Domain.Aggregates.TransactionAggregates
         public Coupon() {    }
 
         public string Code { get; set; }
-        public short Percentage { get; set; }
-        public decimal MaxDiscount { get; set; }
+        public decimal DiscountPercentage { get; set; }
+        public decimal MaxDiscountAmount { get; set; }
         public decimal MinBaseAmount { get; set; }
         public string? Description { get; set; }
+        public int MaxUsages { get; set; }
+        public int MaxUsagesPerAccount { get; set; }
         public Guid? AccountId { get; set; }
+        public bool IsActive { get; set; } = true;
 
+        public virtual ICollection<Transaction> Transactions { get; set; }
         public virtual AccountsAggregates.Account? Account { get; set; }
     }
 }

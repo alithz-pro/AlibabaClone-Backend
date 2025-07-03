@@ -1,4 +1,5 @@
-﻿using System;
+﻿using AlibabaClone.Domain.Aggregates.TransportationAggregates;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,9 +19,10 @@ namespace AlibabaClone.Domain.Aggregates.AccountsAggregates
         public string? PassportNumber { get; set; }
         public string? EnglishFirstName { get; set; }
         public string? EnglishLastName { get; set; }
+        public Guid CreatorAccountId { get; set; }
 
         public virtual Gender Gender { get; set; }
-        public virtual ICollection<Account> Accounts { get; set; }
-        public virtual ICollection<TransportationAggregates.Ticket> TraveledTickets { get; set; }
+        public virtual Account CreatorAccount { get; set; }
+        public virtual ICollection<Ticket> TraveledTickets { get; set; }
     }
 }
