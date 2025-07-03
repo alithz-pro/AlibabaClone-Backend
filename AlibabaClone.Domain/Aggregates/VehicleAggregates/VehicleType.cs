@@ -11,5 +11,6 @@ namespace AlibabaClone.Domain.Aggregates.VehicleAggregates
         public VehicleType() { }
 
         public required string Title { get; set; }
+        public virtual ICollection<Vehicle> Vehicles { get; set; }
     }
 }

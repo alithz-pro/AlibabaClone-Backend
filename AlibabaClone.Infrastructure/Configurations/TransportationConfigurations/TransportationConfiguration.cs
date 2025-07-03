@@ -35,11 +35,10 @@ namespace AlibabaClone.Infrastructure.Configurations.TransportationConfiguration
 
             builder.Property(t => t.SerialNumber)
                    .IsRequired()
-                   .HasMaxLength(63)
+                   .HasMaxLength(64)
                    .IsUnicode(false);
 
-            builder.Property(t => t.RemainingCapacity)
-                   .IsRequired();
+            builder.Ignore(t => t.RemainingCapacity);
 
             builder.Property(t => t.BasePrice)
                    .HasColumnType("decimal(18,2)")

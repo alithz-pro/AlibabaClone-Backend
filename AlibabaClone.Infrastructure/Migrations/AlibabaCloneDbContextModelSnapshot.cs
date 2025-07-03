@@ -26,32 +26,81 @@ namespace AlibabaClone.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountAggregates.BankAccount", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AccountId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("BankName")
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<string>("CardNumber")
+                        .HasMaxLength(16)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(16)");
+
+                    b.Property<string>("IBAN")
+                        .HasMaxLength(32)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(32)");
+
+                    b.Property<string>("Number")
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(64)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId")
+                        .IsUnique();
+
+                    b.HasIndex("Id")
+                        .IsUnique();
+
+                    b.ToTable("BankAccount");
+                });
+
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<decimal>("CurrentBalance")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Email")
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(255)");
 
                     b.Property<string>("Password")
                         .IsRequired()
                         .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
+                        .IsUnicode(false)
+                        .HasColumnType("char(255)")
+                        .IsFixedLength();
 
                     b.Property<Guid?>("PersonId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
-                        .HasMaxLength(13)
-                        .HasColumnType("nvarchar(13)");
+                        .HasMaxLength(20)
+                        .IsUnicode(true)
+                        .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PersonId");
+                    b.HasIndex("PersonId")
+                        .IsUnique()
+                        .HasFilter("[PersonId] IS NOT NULL");
 
                     b.ToTable("Accounts");
                 });
@@ -101,6 +150,9 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.Property<DateTime>("BirthDate")
                         .HasColumnType("date");
 
+                    b.Property<Guid>("CreatorAccountId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("EnglishFirstName")
                         .HasMaxLength(63)
                         .IsUnicode(false)
@@ -121,9 +173,9 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.Property<string>("IdNumber")
                         .IsRequired()
-                        .HasMaxLength(10)
+                        .HasMaxLength(20)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(10)");
+                        .HasColumnType("varchar(20)");
 
                     b.Property<string>("LastName")
                         .IsRequired()
@@ -135,7 +187,14 @@ namespace AlibabaClone.Infrastructure.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(20)");
 
+                    b.Property<string>("PhoneNumber")
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("CreatorAccountId");
 
                     b.HasIndex("GenderId");
 
@@ -217,8 +276,8 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasMaxLength(127)
-                        .HasColumnType("nvarchar(127)");
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
 
                     b.HasKey("Id");
 
@@ -261,26 +320,42 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.Property<string>("Code")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasMaxLength(255)
+                        .HasMaxLength(512)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(255)");
+                        .HasColumnType("varchar(512)");
 
-                    b.Property<decimal>("MaxDiscount")
+                    b.Property<decimal?>("DiscountPercentage")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("ExpiryDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("MaxDiscountAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("MaxUsages")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MaxUsagesPerAccount")
+                        .HasColumnType("int");
 
                     b.Property<decimal>("MinBaseAmount")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<short>("Percentage")
-                        .HasColumnType("smallint");
-
                     b.HasKey("Id");
 
                     b.HasIndex("AccountId");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
 
                     b.ToTable("Coupons");
                 });
@@ -289,6 +364,9 @@ namespace AlibabaClone.Infrastructure.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AccountId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("BaseAmount")
@@ -300,6 +378,9 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<decimal>("FinalAmount")
                         .HasColumnType("decimal(18,2)");
 
@@ -309,16 +390,45 @@ namespace AlibabaClone.Infrastructure.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(50)");
 
-                    b.Property<Guid>("TicketId")
+                    b.Property<Guid>("TicketOrderId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<short>("TransactionTypeId")
+                        .HasColumnType("smallint");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AccountId");
+
                     b.HasIndex("CouponId");
 
-                    b.HasIndex("TicketId");
+                    b.HasIndex("TicketOrderId")
+                        .IsUnique();
+
+                    b.HasIndex("TransactionTypeId");
 
                     b.ToTable("Transactions");
+                });
+
+            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransactionAggregates.TransactionType", b =>
+                {
+                    b.Property<short>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("smallint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<short>("Id"));
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Title")
+                        .IsUnique();
+
+                    b.ToTable("TransactionType");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.Ticket", b =>
@@ -327,51 +437,96 @@ namespace AlibabaClone.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("BuyerId")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<DateTime?>("CanceledAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<Guid?>("CompanionId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasMaxLength(255)
+                        .HasMaxLength(256)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(255)");
+                        .HasColumnType("varchar(256)");
 
                     b.Property<Guid>("SeatId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("SerialNumber")
                         .IsRequired()
-                        .HasMaxLength(255)
+                        .HasMaxLength(64)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(255)");
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<Guid>("TicketOrderId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<short>("TicketStatusId")
                         .HasColumnType("smallint");
-
-                    b.Property<Guid>("TransportationId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("TravelerId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BuyerId");
-
                     b.HasIndex("CompanionId");
 
                     b.HasIndex("SeatId");
 
-                    b.HasIndex("TicketStatusId");
+                    b.HasIndex("SerialNumber")
+                        .IsUnique();
 
-                    b.HasIndex("TransportationId");
+                    b.HasIndex("TicketOrderId");
+
+                    b.HasIndex("TicketStatusId");
 
                     b.HasIndex("TravelerId");
 
                     b.ToTable("Tickets");
+                });
+
+            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.TicketOrder", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("BuyerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(256)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(256)");
+
+                    b.Property<string>("SerialNumber")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<Guid>("TransactionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TransportationId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BuyerId");
+
+                    b.HasIndex("SerialNumber")
+                        .IsUnique();
+
+                    b.HasIndex("TransportationId");
+
+                    b.ToTable("TicketOrder");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.TicketStatus", b =>
@@ -384,9 +539,8 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasMaxLength(255)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(255)");
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
 
                     b.HasKey("Id");
 
@@ -414,14 +568,11 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.Property<Guid>("FromLocationId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("RemainingCapacity")
-                        .HasColumnType("int");
-
                     b.Property<string>("SerialNumber")
                         .IsRequired()
-                        .HasMaxLength(63)
+                        .HasMaxLength(64)
                         .IsUnicode(false)
-                        .HasColumnType("varchar(63)");
+                        .HasColumnType("varchar(64)");
 
                     b.Property<DateTime>("StartDateTime")
                         .HasColumnType("datetime2");
@@ -495,8 +646,8 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasMaxLength(127)
-                        .HasColumnType("nvarchar(127)");
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)");
 
                     b.Property<short>("VehicleTypeId")
                         .HasColumnType("smallint");
@@ -521,9 +672,8 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasMaxLength(63)
-                        .IsUnicode(false)
-                        .HasColumnType("varchar(63)");
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
 
                     b.HasKey("Id");
 
@@ -533,11 +683,22 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.ToTable("VehicleTypes");
                 });
 
+            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountAggregates.BankAccount", b =>
+                {
+                    b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", "Account")
+                        .WithOne("BankAccount")
+                        .HasForeignKey("AlibabaClone.Domain.Aggregates.AccountAggregates.BankAccount", "AccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+                });
+
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", b =>
                 {
                     b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Person", "Person")
-                        .WithMany("Accounts")
-                        .HasForeignKey("PersonId")
+                        .WithOne()
+                        .HasForeignKey("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", "PersonId")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Person");
@@ -564,11 +725,19 @@ namespace AlibabaClone.Infrastructure.Migrations
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.Person", b =>
                 {
+                    b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", "CreatorAccount")
+                        .WithMany("CreatedPeople")
+                        .HasForeignKey("CreatorAccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Gender", "Gender")
                         .WithMany()
                         .HasForeignKey("GenderId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("CreatorAccount");
 
                     b.Navigation("Gender");
                 });
@@ -604,29 +773,40 @@ namespace AlibabaClone.Infrastructure.Migrations
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransactionAggregates.Transaction", b =>
                 {
-                    b.HasOne("AlibabaClone.Domain.Aggregates.TransactionAggregates.Coupon", "Coupon")
-                        .WithMany()
-                        .HasForeignKey("CouponId");
-
-                    b.HasOne("AlibabaClone.Domain.Aggregates.TransportationAggregates.Ticket", "Ticket")
-                        .WithMany()
-                        .HasForeignKey("TicketId")
+                    b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", "Account")
+                        .WithMany("Transactions")
+                        .HasForeignKey("AccountId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("AlibabaClone.Domain.Aggregates.TransactionAggregates.Coupon", "Coupon")
+                        .WithMany("Transactions")
+                        .HasForeignKey("CouponId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("AlibabaClone.Domain.Aggregates.TransportationAggregates.TicketOrder", "TicketOrder")
+                        .WithOne("Transaction")
+                        .HasForeignKey("AlibabaClone.Domain.Aggregates.TransactionAggregates.Transaction", "TicketOrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AlibabaClone.Domain.Aggregates.TransactionAggregates.TransactionType", "TransactionType")
+                        .WithMany()
+                        .HasForeignKey("TransactionTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+
                     b.Navigation("Coupon");
 
-                    b.Navigation("Ticket");
+                    b.Navigation("TicketOrder");
+
+                    b.Navigation("TransactionType");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.Ticket", b =>
                 {
-                    b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", "Buyer")
-                        .WithMany("BoughtTickets")
-                        .HasForeignKey("BuyerId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Person", "Companion")
                         .WithMany()
                         .HasForeignKey("CompanionId")
@@ -638,15 +818,15 @@ namespace AlibabaClone.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AlibabaClone.Domain.Aggregates.TransportationAggregates.TicketStatus", "TicketStatus")
-                        .WithMany()
-                        .HasForeignKey("TicketStatusId")
+                    b.HasOne("AlibabaClone.Domain.Aggregates.TransportationAggregates.TicketOrder", "TicketOrder")
+                        .WithMany("Tickets")
+                        .HasForeignKey("TicketOrderId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("AlibabaClone.Domain.Aggregates.TransportationAggregates.Transportation", "Transportation")
-                        .WithMany("Tickets")
-                        .HasForeignKey("TransportationId")
+                    b.HasOne("AlibabaClone.Domain.Aggregates.TransportationAggregates.TicketStatus", "TicketStatus")
+                        .WithMany()
+                        .HasForeignKey("TicketStatusId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -656,17 +836,34 @@ namespace AlibabaClone.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Buyer");
-
                     b.Navigation("Companion");
 
                     b.Navigation("Seat");
 
+                    b.Navigation("TicketOrder");
+
                     b.Navigation("TicketStatus");
 
-                    b.Navigation("Transportation");
-
                     b.Navigation("Traveler");
+                });
+
+            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.TicketOrder", b =>
+                {
+                    b.HasOne("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", "Buyer")
+                        .WithMany("BoughtTicketOrders")
+                        .HasForeignKey("BuyerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AlibabaClone.Domain.Aggregates.TransportationAggregates.Transportation", "Transportation")
+                        .WithMany("TicketOrders")
+                        .HasForeignKey("TransportationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Buyer");
+
+                    b.Navigation("Transportation");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.Transportation", b =>
@@ -718,7 +915,7 @@ namespace AlibabaClone.Infrastructure.Migrations
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.VehicleAggregates.Vehicle", b =>
                 {
                     b.HasOne("AlibabaClone.Domain.Aggregates.VehicleAggregates.VehicleType", "VehicleType")
-                        .WithMany()
+                        .WithMany("Vehicles")
                         .HasForeignKey("VehicleTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -730,15 +927,19 @@ namespace AlibabaClone.Infrastructure.Migrations
                 {
                     b.Navigation("AccountRoles");
 
-                    b.Navigation("BoughtTickets");
+                    b.Navigation("BankAccount");
+
+                    b.Navigation("BoughtTicketOrders");
 
                     b.Navigation("Coupons");
+
+                    b.Navigation("CreatedPeople");
+
+                    b.Navigation("Transactions");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.Person", b =>
                 {
-                    b.Navigation("Accounts");
-
                     b.Navigation("TraveledTickets");
                 });
 
@@ -764,9 +965,22 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.Navigation("Locations");
                 });
 
-            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.Transportation", b =>
+            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransactionAggregates.Coupon", b =>
+                {
+                    b.Navigation("Transactions");
+                });
+
+            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.TicketOrder", b =>
                 {
                     b.Navigation("Tickets");
+
+                    b.Navigation("Transaction")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.Transportation", b =>
+                {
+                    b.Navigation("TicketOrders");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.VehicleAggregates.Seat", b =>
@@ -779,6 +993,11 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.Navigation("Seats");
 
                     b.Navigation("Transportations");
+                });
+
+            modelBuilder.Entity("AlibabaClone.Domain.Aggregates.VehicleAggregates.VehicleType", b =>
+                {
+                    b.Navigation("Vehicles");
                 });
 #pragma warning restore 612, 618
         }
