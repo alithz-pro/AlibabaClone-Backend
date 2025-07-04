@@ -1,4 +1,5 @@
-﻿using AlibabaClone.Domain.Aggregates.TransportationAggregates;
+﻿using AlibabaClone.Domain.Aggregates.AccountsAggregates;
+using AlibabaClone.Domain.Aggregates.TransportationAggregates;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,14 +12,19 @@ namespace AlibabaClone.Domain.Aggregates.TransactionAggregates
     {
         public Transaction() { }
 
-        public Guid TicketId { get; set; }
+        public short TransactionTypeId { get; set; }
+        public Guid AccountId { get; set; }
+        public Guid TicketOrderId { get; set; }
         public decimal BaseAmount { get; set; }
         public decimal FinalAmount { get; set; }
         public string SerialNumber { get; set; }
         public Guid? CouponId { get; set; }
         public DateTime CreatedAt { get; set; }
+        public string? Description { get; set; }
 
-        public virtual Ticket Ticket { get; set; }
+        public virtual Account Account { get; set; }
         public virtual Coupon? Coupon { get; set; }
+        public virtual TicketOrder? TicketOrder { get; set; }
+        public virtual TransactionType TransactionType { get; set; }
     }
 }

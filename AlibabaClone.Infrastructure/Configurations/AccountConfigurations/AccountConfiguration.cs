@@ -17,19 +17,27 @@ namespace AlibabaClone.Infrastructure.Configurations.AccountConfigurations
 
             builder.Property(a => a.PhoneNumber)
                    .IsRequired()
-                   .HasMaxLength(13);
+                   .IsUnicode()
+                   .HasMaxLength(20);
 
             builder.Property(a => a.Password)
                    .IsRequired()
+                   .IsUnicode(false)
+                   .IsFixedLength(true)
                    .HasMaxLength(255);
 
 
             builder.Property(a => a.Email)
+                   .IsUnicode(false)
                    .HasMaxLength(255);
 
+            builder.Property(a => a.CurrentBalance)
+                   .HasColumnType("decimal(18,2)");
+
+
             builder.HasOne(a => a.Person)
-                   .WithMany(p => p.Accounts)
-                   .HasForeignKey(a => a.PersonId)
+                   .WithOne()
+                   .HasForeignKey<Account>(a => a.PersonId)
                    .OnDelete(DeleteBehavior.Restrict);
         }
     }

@@ -26,11 +26,16 @@ namespace AlibabaClone.Infrastructure.Configurations.AccountConfigurations
             builder.Property(p => p.IdNumber)
                    .IsRequired()
                    .IsUnicode(false)
-                   .HasMaxLength(10);
+                   .HasMaxLength(20);
             builder.HasIndex(p => p.IdNumber)
                    .IsUnique();
 
             builder.Property(p => p.PassportNumber)
+                   .IsUnicode(false)
+                   .HasMaxLength(20);
+
+            builder.Property(p => p.PhoneNumber)
+                   .IsRequired(false)
                    .IsUnicode(false)
                    .HasMaxLength(20);
 
@@ -52,6 +57,11 @@ namespace AlibabaClone.Infrastructure.Configurations.AccountConfigurations
             builder.HasOne(p => p.Gender)
                    .WithMany()
                    .HasForeignKey(p => p.GenderId)
+                   .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(p => p.CreatorAccount)
+                   .WithMany(a => a.CreatedPeople)
+                   .HasForeignKey(p => p.CreatorAccountId)
                    .OnDelete(DeleteBehavior.Restrict);
         }
     }

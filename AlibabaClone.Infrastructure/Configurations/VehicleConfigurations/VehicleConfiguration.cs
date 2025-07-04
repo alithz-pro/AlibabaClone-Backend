@@ -17,7 +17,7 @@ namespace AlibabaClone.Infrastructure.Configurations.VehicleConfigurations
 
             builder.Property(v => v.Title)
                    .IsRequired()
-                   .HasMaxLength(127);
+                   .HasMaxLength(128);
 
             builder.Property(v => v.VehicleTypeId)
                    .IsRequired();
@@ -33,7 +33,7 @@ namespace AlibabaClone.Infrastructure.Configurations.VehicleConfigurations
 
 
             builder.HasOne(v => v.VehicleType)
-                   .WithMany()
+                   .WithMany(vt => vt.Vehicles)
                    .HasForeignKey(v => v.VehicleTypeId)
                    .OnDelete(DeleteBehavior.Restrict);
 

@@ -19,8 +19,7 @@ namespace AlibabaClone.Infrastructure.Configurations.TransportationConfiguration
 
             builder.Property(ts => ts.Title)
                    .IsRequired()
-                   .HasMaxLength(255)
-                   .IsUnicode(false);
+                   .HasMaxLength(64);
             builder.HasIndex(ts => ts.Title)
                    .IsUnique();
         }

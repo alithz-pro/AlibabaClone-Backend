@@ -17,7 +17,7 @@ namespace AlibabaClone.Infrastructure.Configurations.LocationConfigurations
 
             builder.Property(l => l.Title)
                    .IsRequired()
-                   .HasMaxLength(127);
+                   .HasMaxLength(128);
 
             builder.Property(l => l.CityId)
                    .IsRequired();
