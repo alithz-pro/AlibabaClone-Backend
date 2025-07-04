@@ -47,6 +47,21 @@ namespace AlibabaClone.Application.Mappers.Profiles
             CreateMap<AccountDTO, Account>()
                 .ForMember(ad => ad.AccountRoles, opt => opt.Ignore());
             #endregion
+
+            #region [ - CreateMap<Account, ProfileDTO>() - ]
+            CreateMap<Account, ProfileDTO>()
+                .ForMember(p => p.FirstName, opt => opt.MapFrom(a => a.Person != null ? a.Person.FirstName : ""))
+                .ForMember(p => p.LastName, opt => opt.MapFrom(a => a.Person != null ? a.Person.LastName : ""))
+                .ForMember(p => p.AccountPhoneNumber, opt => opt.MapFrom(a => a.PhoneNumber))
+                .ForMember(p => p.Email, opt => opt.MapFrom(a => a.Email))
+                .ForMember(p => p.PersonPhoneNumber, opt => opt.MapFrom(a => a.Person != null ? a.Person.PhoneNumber : ""))
+                .ForMember(p => p.IdNumber, opt => opt.MapFrom(a => a.Person != null ? a.Person.IdNumber : ""))
+                .ForMember(p => p.BirthDate, opt => opt.MapFrom(a => a.Person != null ? a.Person.BirthDate : (DateTime?)null))
+                .ForMember(p => p.BankAccountNumber, opt => opt.MapFrom(a => a.BankAccount != null ? a.BankAccount.Number : ""))
+                .ForMember(p => p.CardNumber, opt => opt.MapFrom(a => a.BankAccount != null ? a.BankAccount.CardNumber : ""))
+                .ForMember(p => p.IBAN, opt => opt.MapFrom(a => a.BankAccount != null ? a.BankAccount.IBAN : ""))
+                .ForMember(p => p.Balance, opt => opt.MapFrom(a => a.CurrentBalance));
+            #endregion
         }
     }
 }
