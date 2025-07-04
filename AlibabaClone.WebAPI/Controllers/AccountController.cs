@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using AlibabaClone.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AlibabaClone.WebAPI.Controllers
@@ -8,24 +9,44 @@ namespace AlibabaClone.WebAPI.Controllers
     public class AccountController : ControllerBase
     {
         #region [ - Ctor - ]
-        public AccountController()
-        {
-
+        public AccountController(IUserContext userContext, IAccountService accountService)
+        {                        
+            _userContext = userContext;
+            _accountService = accountService;
         }
         #endregion
 
-        #region [ - Prop - ]
-
+        #region [ - Fields - ]
+        private readonly IUserContext _userContext;
+        private readonly IAccountService _accountService;
         #endregion
 
         #region [ - Action - ]
 
-        #region [ -  - ]
-        [Authorize(Roles = "User")]
+        #region [ - GetProfile() - ]
         [HttpGet("profile")]
-        public IActionResult GetProfile()
+        public async Task<IActionResult> GetProfile()
         {
-            return Ok("Hey, your is empty right now");
+            Guid userId = _userContext.GetUserId();
+
+            if (userId == Guid.Empty)
+            {
+                return Unauthorized();
+            }
+
+            var result = await _accountService.GetProfileAsync(userId);
+            if (result.IsSuccess)
+            {
+                return Ok(result);
+            }
+
+            return result.Status switch
+            {
+                ResultStatus.Unauthorized => Unauthorized(result.ErrorMessage),
+                ResultStatus.NotFound => NotFound(result.ErrorMessage),
+                ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
+                _ => StatusCode(500, result.ErrorMessage)
+            };
         }
         #endregion
 
