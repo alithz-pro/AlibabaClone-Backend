@@ -66,6 +66,8 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 #region [ - Services - ]
 
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IUserContext, UserContext>();
 builder.Services.AddScoped<ITransportationService, TransportationService>();
 builder.Services.AddScoped<ICityService, CityService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
