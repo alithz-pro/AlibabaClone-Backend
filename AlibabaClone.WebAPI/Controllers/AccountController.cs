@@ -1,4 +1,5 @@
-﻿using AlibabaClone.Application.Interfaces;
+﻿using AlibabaClone.Application.DTOs.AccountDTOs;
+using AlibabaClone.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -38,6 +39,88 @@ namespace AlibabaClone.WebAPI.Controllers
             if (result.IsSuccess)
             {
                 return Ok(result);
+            }
+
+            return result.Status switch
+            {
+                ResultStatus.Unauthorized => Unauthorized(result.ErrorMessage),
+                ResultStatus.NotFound => NotFound(result.ErrorMessage),
+                ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
+                _ => StatusCode(500, result.ErrorMessage)
+            };
+        }
+        #endregion
+
+        #region [ - EditEmail([FromBody] UpdateEmailDTO updateEmail) - ]
+        [HttpPut("email")]
+        public async Task<IActionResult> EditEmail([FromBody] UpdateEmailDTO updateEmail)
+        {
+            Guid accountId = _userContext.GetUserId();
+            if (accountId != Guid.Empty) return Unauthorized();
+
+            var result = await _accountService.UpdateEmailAsync(accountId, updateEmail.NewEmail);
+            return result.Status switch
+            {
+                ResultStatus.Success => NoContent(),
+                ResultStatus.Error => BadRequest(result.ErrorMessage),
+                ResultStatus.Unauthorized => Unauthorized(result.ErrorMessage),
+                ResultStatus.NotFound => NotFound(result.ErrorMessage),
+                ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
+                _ => StatusCode(500, result.ErrorMessage)
+            };
+        }
+        #endregion
+
+        #region [ - EditPassword([FromBody] UpdatePasswordDTO updatePassword) - ]
+        [HttpPut("password")]
+        public async Task<IActionResult> EditPassword([FromBody] UpdatePasswordDTO updatePassword)
+        {
+            Guid accountId = _userContext.GetUserId();
+            if (accountId != Guid.Empty) return Unauthorized();
+
+            var result = await _accountService.UpdatePasswordAsync(accountId, updatePassword.OldPassword, updatePassword.NewPassword);
+            return result.Status switch
+            {
+                ResultStatus.Success => NoContent(),
+                ResultStatus.Error => BadRequest(result.ErrorMessage),
+                ResultStatus.Unauthorized => Unauthorized(result.ErrorMessage),
+                ResultStatus.NotFound => NotFound(result.ErrorMessage),
+                ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
+                _ => StatusCode(500, result.ErrorMessage)
+            };
+        }
+        #endregion
+
+        #region [ - UpsertBankDetail([FromBody] UpsertBankAccountDTO upsertBankAccount) - ]
+        [HttpPost("bank-detail")]
+        public async Task<IActionResult> UpsertBankDetail([FromBody] UpsertBankAccountDTO upsertBankAccount)
+        {
+            Guid accountId = _userContext.GetUserId();
+            if (accountId != Guid.Empty) return Unauthorized();
+
+            var result = await _accountService.UpsertBankAccountAsync(accountId, upsertBankAccount);
+            return result.Status switch
+            {
+                ResultStatus.Success => NoContent(),
+                ResultStatus.Unauthorized => Unauthorized(result.ErrorMessage),
+                ResultStatus.NotFound => NotFound(result.ErrorMessage),
+                ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
+                _ => StatusCode(500, result.ErrorMessage)
+            };
+        }
+        #endregion
+
+        #region [ - GetMyPeople() - ]
+        [HttpGet("my-people")]
+        public async Task<IActionResult> GetMyPeople()
+        {
+            Guid userId = _userContext.GetUserId();
+            if (userId != Guid.Empty) return Unauthorized();
+
+            var result = await _accountService.GetPeople(userId);
+            if (result.IsSuccess)
+            {
+                return Ok(result.Data);
             }
 
             return result.Status switch

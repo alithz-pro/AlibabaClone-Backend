@@ -9,5 +9,6 @@ namespace AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountRepositor
 {
     public interface IPersonRepository : IRepository<Person, Guid>
     {
+        Task<List<Person>> GetAllByCreatorAccountIdAsync(Guid accountId);
     }
 }

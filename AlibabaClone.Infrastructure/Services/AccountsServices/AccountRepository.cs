@@ -50,6 +50,13 @@ namespace AlibabaClone.Infrastructure.Services.AccountsServices
         }
         #endregion
 
+        #region [ - GetByEmailAsync(string email) - ]
+        public async Task<Account> GetByEmailAsync(string email)
+        {
+            return await DbContext.Accounts.FirstOrDefaultAsync(a => a.Email == email);
+        }
+        #endregion
+
         #endregion
     }
 }

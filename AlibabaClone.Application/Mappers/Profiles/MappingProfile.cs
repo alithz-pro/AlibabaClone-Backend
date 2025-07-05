@@ -62,6 +62,21 @@ namespace AlibabaClone.Application.Mappers.Profiles
                 .ForMember(p => p.IBAN, opt => opt.MapFrom(a => a.BankAccount != null ? a.BankAccount.IBAN : ""))
                 .ForMember(p => p.Balance, opt => opt.MapFrom(a => a.CurrentBalance));
             #endregion
+
+            #region [ - CreateMap<Person, PersonDTO>() - ]
+            CreateMap<Person, PersonDTO>()
+                .ForMember(dto => dto.Id, opt => opt.MapFrom(p => p.Id))
+                .ForMember(dto => dto.FirstName, opt => opt.MapFrom(p => p.FirstName))
+                .ForMember(dto => dto.LastName, opt => opt.MapFrom(p => p.LastName))
+                .ForMember(dto => dto.CreatorAccountId, opt => opt.MapFrom(p => p.CreatorAccountId))
+                .ForMember(dto => dto.IdNumber, opt => opt.MapFrom(p => p.IdNumber))
+                .ForMember(dto => dto.GenderId, opt => opt.MapFrom(p => p.GenderId))
+                .ForMember(dto => dto.PhoneNumber, opt => opt.MapFrom(p => p.PhoneNumber))
+                .ForMember(dto => dto.BirthDate, opt => opt.MapFrom(p => p.BirthDate))
+                .ForMember(dto => dto.EnglishFirstName, opt => opt.MapFrom(p => p.EnglishFirstName))
+                .ForMember(dto => dto.EnglishLastName, opt => opt.MapFrom(p => p.EnglishLastName))
+                .ReverseMap();
+            #endregion
         }
     }
 }

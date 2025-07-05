@@ -11,5 +11,9 @@ namespace AlibabaClone.Application.Interfaces
     public interface IAccountService
     {
         Task<Result<ProfileDTO>> GetProfileAsync(Guid accountId);
+        Task<Result<Guid>> UpdateEmailAsync(Guid accountId, string newEmail);
+        Task<Result<Guid>> UpdatePasswordAsync(Guid accountId, string oldPassword, string newPassword);
+        Task<Result<Guid>> UpsertBankAccountAsync(Guid accountId, UpsertBankAccountDTO upsertBankAccount);
+        Task<Result<List<PersonDTO>>> GetPeople(Guid accountId);
     }
 }
