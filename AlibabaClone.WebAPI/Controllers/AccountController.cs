@@ -1,5 +1,6 @@
 ﻿using AlibabaClone.Application.DTOs.AccountDTOs;
 using AlibabaClone.Application.Interfaces;
+using AlibabaClone.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,19 +11,23 @@ namespace AlibabaClone.WebAPI.Controllers
     public class AccountController : ControllerBase
     {
         #region [ - Ctor - ]
-        public AccountController(IUserContext userContext, IAccountService accountService)
+        public AccountController(IUserContext userContext,
+                                 IAccountService accountService,
+                                 IPersonService personService)
         {                        
             _userContext = userContext;
             _accountService = accountService;
+            _personService = personService;
         }
         #endregion
 
         #region [ - Fields - ]
         private readonly IUserContext _userContext;
         private readonly IAccountService _accountService;
+        private readonly IPersonService _personService;
         #endregion
 
-        #region [ - Action - ]
+        #region [ - Actions - ]
 
         #region [ - GetProfile() - ]
         [HttpGet("profile")]
@@ -56,7 +61,7 @@ namespace AlibabaClone.WebAPI.Controllers
         public async Task<IActionResult> EditEmail([FromBody] UpdateEmailDTO updateEmail)
         {
             Guid accountId = _userContext.GetUserId();
-            if (accountId != Guid.Empty) return Unauthorized();
+            if (accountId == Guid.Empty) return Unauthorized();
 
             var result = await _accountService.UpdateEmailAsync(accountId, updateEmail.NewEmail);
             return result.Status switch
@@ -76,7 +81,7 @@ namespace AlibabaClone.WebAPI.Controllers
         public async Task<IActionResult> EditPassword([FromBody] UpdatePasswordDTO updatePassword)
         {
             Guid accountId = _userContext.GetUserId();
-            if (accountId != Guid.Empty) return Unauthorized();
+            if (accountId == Guid.Empty) return Unauthorized();
 
             var result = await _accountService.UpdatePasswordAsync(accountId, updatePassword.OldPassword, updatePassword.NewPassword);
             return result.Status switch
@@ -96,7 +101,7 @@ namespace AlibabaClone.WebAPI.Controllers
         public async Task<IActionResult> UpsertBankDetail([FromBody] UpsertBankAccountDTO upsertBankAccount)
         {
             Guid accountId = _userContext.GetUserId();
-            if (accountId != Guid.Empty) return Unauthorized();
+            if (accountId == Guid.Empty) return Unauthorized();
 
             var result = await _accountService.UpsertBankAccountAsync(accountId, upsertBankAccount);
             return result.Status switch
@@ -115,7 +120,7 @@ namespace AlibabaClone.WebAPI.Controllers
         public async Task<IActionResult> GetMyPeople()
         {
             Guid userId = _userContext.GetUserId();
-            if (userId != Guid.Empty) return Unauthorized();
+            if (userId == Guid.Empty) return Unauthorized();
 
             var result = await _accountService.GetPeople(userId);
             if (result.IsSuccess)
@@ -125,6 +130,44 @@ namespace AlibabaClone.WebAPI.Controllers
 
             return result.Status switch
             {
+                ResultStatus.Unauthorized => Unauthorized(result.ErrorMessage),
+                ResultStatus.NotFound => NotFound(result.ErrorMessage),
+                ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
+                _ => StatusCode(500, result.ErrorMessage)
+            };
+        }
+        #endregion
+
+        #region [ - UpsertAccountPerson([FromBody] PersonDTO person) - ]
+        [HttpPost("account-person")]
+        public async Task<IActionResult> UpsertAccountPerson([FromBody] PersonDTO person)
+        {
+            Guid accountId = _userContext.GetUserId();
+            if (accountId == Guid.Empty) return Unauthorized();
+
+            var result = await _personService.UpsertAccountPersonAsync(accountId, person);
+            return result.Status switch
+            {
+                ResultStatus.Success => NoContent(),
+                ResultStatus.Unauthorized => Unauthorized(result.ErrorMessage),
+                ResultStatus.NotFound => NotFound(result.ErrorMessage),
+                ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
+                _ => StatusCode(500, result.ErrorMessage)
+            };
+        }
+        #endregion
+
+        #region [ - UpsertPerson([FromBody] PersonDTO person) - ]
+        [HttpPost("person")]
+        public async Task<IActionResult> UpsertPerson([FromBody] PersonDTO person)
+        {
+            Guid accountId = _userContext.GetUserId();
+            if (accountId == Guid.Empty) return Unauthorized();
+
+            var result = await _personService.UpsertPersonAsync(accountId, person);
+            return result.Status switch
+            {
+                ResultStatus.Success => NoContent(),
                 ResultStatus.Unauthorized => Unauthorized(result.ErrorMessage),
                 ResultStatus.NotFound => NotFound(result.ErrorMessage),
                 ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
