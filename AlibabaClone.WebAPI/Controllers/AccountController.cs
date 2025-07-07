@@ -1,5 +1,6 @@
 ﻿using AlibabaClone.Application.DTOs.AccountDTOs;
 using AlibabaClone.Application.Interfaces;
+using AlibabaClone.Application.Result;
 using AlibabaClone.Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -173,6 +174,31 @@ namespace AlibabaClone.WebAPI.Controllers
                 ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
                 _ => StatusCode(500, result.ErrorMessage)
             };
+        }
+        #endregion
+
+        #region [ - GetMyTravels() - ]
+        [HttpGet("my-travels")]
+        public async Task<IActionResult> GetMyTravels()
+        {
+            Guid accountId = _userContext.GetUserId();
+            if (accountId == Guid.Empty) return Unauthorized();
+
+            var result = await _accountService.GetTravels(accountId);
+            if (result.IsSuccess)
+            {
+                return Ok(result.Data);
+            }
+
+            return result.Status switch
+            {
+                ResultStatus.Success => NoContent(),
+                ResultStatus.Unauthorized => Unauthorized(result.ErrorMessage),
+                ResultStatus.NotFound => NotFound(result.ErrorMessage),
+                ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
+                _ => StatusCode(500, result.ErrorMessage)
+            };
+
         }
         #endregion
 

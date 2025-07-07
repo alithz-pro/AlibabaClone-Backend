@@ -20,6 +20,7 @@ using AlibabaClone.Application.Services;
 using AlibabaClone.WebAPI.Authentication;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountsRepositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,6 +37,8 @@ builder.Services.AddDbContext<AlibabaCloneDbContext>(options =>
 #region [ - Repositories - ]
 
 builder.Services.AddScoped<IAccountRepository, AccountRepository>();
+builder.Services.AddScoped<IAccountRoleRepository, AccountRoleRepository>();
+builder.Services.AddScoped<IBankAccountRepository, BankAccountRepository>();
 builder.Services.AddScoped<IGenderRepository, GenderRepository>();
 builder.Services.AddScoped<IPersonRepository, PersonRepository>();
 builder.Services.AddScoped<IRoleRepository, RoleRepository>();
@@ -47,8 +50,11 @@ builder.Services.AddScoped<ILocationRepository, LocationRepository>();
 builder.Services.AddScoped<ILocationTypeRepository, LocationTypeRepository>();
 
 builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
+builder.Services.AddScoped<ITransactionTypeRepository, TransactionTypeRepository>();
+builder.Services.AddScoped<ICouponRepository, CouponRepository>();
 
 builder.Services.AddScoped<ITicketRepository, TicketRepository>();
+builder.Services.AddScoped<ITicketOrderRepository, TicketOrderRepository>();
 builder.Services.AddScoped<ITicketStatusRepository, TicketStatusRepository>();
 builder.Services.AddScoped<ITransportationRepository, TransportationRepository>();
 
@@ -68,9 +74,13 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IUserContext, UserContext>();
-builder.Services.AddScoped<ITransportationService, TransportationService>();
-builder.Services.AddScoped<ICityService, CityService>();
+
+builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
+
+builder.Services.AddScoped<ICityService, CityService>();
+
+builder.Services.AddScoped<ITransportationService, TransportationService>();
 
 #endregion
 

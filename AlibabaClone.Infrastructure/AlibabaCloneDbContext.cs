@@ -1,4 +1,11 @@
 ﻿using AlibabaClone.Domain.Aggregates;
+using AlibabaClone.Domain.Aggregates.AccountAggregates;
+using AlibabaClone.Domain.Aggregates.AccountsAggregates;
+using AlibabaClone.Domain.Aggregates.CompanyAggregates;
+using AlibabaClone.Domain.Aggregates.LocationAggregates;
+using AlibabaClone.Domain.Aggregates.TransactionAggregates;
+using AlibabaClone.Domain.Aggregates.TransportationAggregates;
+using AlibabaClone.Domain.Aggregates.VehicleAggregates;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -17,38 +24,41 @@ namespace AlibabaClone.Infrastructure
         #region [ - DbSets - ]
 
         #region [ - Account - ]
-        public DbSet<Domain.Aggregates.AccountsAggregates.Account> Accounts { get; set; }
-        public DbSet<Domain.Aggregates.AccountsAggregates.AccountRole> AccountRoles { get; set; }
-        public DbSet<Domain.Aggregates.AccountsAggregates.Gender> Genders { get; set; }
-        public DbSet<Domain.Aggregates.AccountsAggregates.Person> People { get; set; }
-        public DbSet<Domain.Aggregates.AccountsAggregates.Role> Roles { get; set; }
+        public DbSet<Account> Accounts { get; set; }
+        public DbSet<AccountRole> AccountRoles { get; set; }
+        public DbSet<Gender> Genders { get; set; }
+        public DbSet<BankAccount> BankAccounts { get; set; }
+        public DbSet<Person> People { get; set; }
+        public DbSet<Role> Roles { get; set; }
         #endregion
 
         #region [ - Company - ]
-        public DbSet<Domain.Aggregates.CompanyAggregates.Company> Companies { get; set; }
+        public DbSet<Company> Companies { get; set; }
         #endregion
 
         #region [ - Location - ]
-        public DbSet<Domain.Aggregates.LocationAggregates.City> Cities { get; set; }
-        public DbSet<Domain.Aggregates.LocationAggregates.Location> Locations { get; set; }
-        public DbSet<Domain.Aggregates.LocationAggregates.LocationType> LocationTypes { get; set; }
+        public DbSet<City> Cities { get; set; }
+        public DbSet<Location> Locations { get; set; }
+        public DbSet<LocationType> LocationTypes { get; set; }
         #endregion
 
         #region [ - Transaction - ]
-        public DbSet<Domain.Aggregates.TransactionAggregates.Transaction> Transactions { get; set; }
-        public DbSet<Domain.Aggregates.TransactionAggregates.Coupon> Coupons { get; set; }
+        public DbSet<Transaction> Transactions { get; set; }
+        public DbSet<TransactionType> TransactionTypes { get; set; }
+        public DbSet<Coupon> Coupons { get; set; }
         #endregion
 
         #region [ - Transportation - ]
-        public DbSet<Domain.Aggregates.TransportationAggregates.Ticket> Tickets { get; set; }
-        public DbSet<Domain.Aggregates.TransportationAggregates.TicketStatus> TicketStatuses { get; set; }
-        public DbSet<Domain.Aggregates.TransportationAggregates.Transportation> Transportations { get; set; }
+        public DbSet<Ticket> Tickets { get; set; }
+        public DbSet<TicketOrder> TicketOrders { get; set; }
+        public DbSet<TicketStatus> TicketStatuses { get; set; }
+        public DbSet<Transportation> Transportations { get; set; }
         #endregion
 
         #region [ - Vehicle - ]
-        public DbSet<Domain.Aggregates.VehicleAggregates.Seat> Seats { get; set; }
-        public DbSet<Domain.Aggregates.VehicleAggregates.Vehicle> Vehicles { get; set; }
-        public DbSet<Domain.Aggregates.VehicleAggregates.VehicleType> VehicleTypes { get; set; }
+        public DbSet<Seat> Seats { get; set; }
+        public DbSet<Vehicle> Vehicles { get; set; }
+        public DbSet<VehicleType> VehicleTypes { get; set; }
         #endregion
 
         #endregion

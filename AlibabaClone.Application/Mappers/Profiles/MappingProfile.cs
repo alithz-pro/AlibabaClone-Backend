@@ -77,6 +77,21 @@ namespace AlibabaClone.Application.Mappers.Profiles
                 .ForMember(dto => dto.EnglishLastName, opt => opt.MapFrom(p => p.EnglishLastName))
                 .ReverseMap();
             #endregion
+
+            #region [ - CreateMap<TicketOrder, TicketOrderSummaryDTO>() - ]
+            CreateMap<TicketOrder, TicketOrderSummaryDTO>()
+                .ForMember(tos => tos.Id, opt => opt.MapFrom(to => to.Id))
+                .ForMember(tos => tos.SerialNumber, opt => opt.MapFrom(to => to.SerialNumber))
+                .ForMember(tos => tos.BoughtAt, opt => opt.MapFrom(to => to.CreatedAt))
+                .ForMember(tos => tos.TotalPrice, opt => opt.MapFrom(to => to.Transaction != null ? to.Transaction.FinalAmount : 0))
+                .ForMember(tos => tos.TravelStartDate, opt => opt.MapFrom(to => to.Transportation.StartDateTime))
+                .ForMember(tos => tos.TravelEndDate, opt => opt.MapFrom(to => to.Transportation.EndDateTime))
+                .ForMember(tos => tos.FromCity, opt => opt.MapFrom(to => to.Transportation.FromLocation.City.Title))
+                .ForMember(tos => tos.ToCity, opt => opt.MapFrom(to => to.Transportation.ToLocation.City.Title))
+                .ForMember(tos => tos.VehicleTypeId, opt => opt.MapFrom(to => to.Transportation.VehicleId))
+                .ForMember(tos => tos.VehicleName, opt => opt.MapFrom(to => to.Transportation.Vehicle.Title))
+                .ForMember(tos => tos.CompanyName, opt => opt.MapFrom(to => to.Transportation.Company.Title));
+            #endregion
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using AlibabaClone.Application.DTOs.AccountDTOs;
+using AlibabaClone.Application.DTOs.TransportationDTOs;
 using AlibabaClone.Application.Interfaces;
 using AlibabaClone.Application.Result;
 using AlibabaClone.Application.Utils;
@@ -6,6 +7,7 @@ using AlibabaClone.Domain.Aggregates.AccountsAggregates;
 using AlibabaClone.Domain.Framework.Interfaces;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountRepositories;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountsRepositories;
+using AlibabaClone.Domain.Framework.Interfaces.Repositories.TransportationRepositories;
 using AutoMapper;
 using System;
 using System.Collections.Generic;
@@ -21,12 +23,14 @@ namespace AlibabaClone.Application.Services
         public AccountService(IAccountRepository accountRepository, 
                               IBankAccountRepository bankAccountRepository,
                               IPersonRepository personRepository,
+                              ITicketOrderRepository ticketOrderRepository,
                               IUnitOfWork unitOfWork,
                               IMapper mapper)
         {
             _accountRepository = accountRepository;
             _bankAccountRepository = bankAccountRepository;
             _personRepository = personRepository;
+            _ticketOrderRepository = ticketOrderRepository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
@@ -36,6 +40,7 @@ namespace AlibabaClone.Application.Services
         private readonly IAccountRepository _accountRepository;
         private readonly IBankAccountRepository _bankAccountRepository;
         private readonly IPersonRepository _personRepository;
+        private readonly ITicketOrderRepository _ticketOrderRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         #endregion
@@ -148,6 +153,19 @@ namespace AlibabaClone.Application.Services
             }
 
             return Result<List<PersonDTO>>.NotFound(null);
+        }
+        #endregion
+
+        #region [ - GetTravels(Guid accountId) - ]
+        public async Task<Result<List<TicketOrderSummaryDTO>>> GetTravels(Guid accountId)
+        {
+            var result = await _ticketOrderRepository.GetAllByBuyerId(accountId);
+            if (result != null)
+            {
+                return Result<List<TicketOrderSummaryDTO>>.Success(_mapper.Map<List<TicketOrderSummaryDTO>>(result));
+            }
+
+            return Result<List<TicketOrderSummaryDTO>>.NotFound(null);
         }
         #endregion
 

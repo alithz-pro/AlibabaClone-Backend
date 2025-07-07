@@ -1,4 +1,5 @@
 ﻿using AlibabaClone.Application.DTOs.AccountDTOs;
+using AlibabaClone.Application.DTOs.TransportationDTOs;
 using AlibabaClone.Application.Result;
 using System;
 using System.Collections.Generic;
@@ -15,5 +16,6 @@ namespace AlibabaClone.Application.Interfaces
         Task<Result<Guid>> UpdatePasswordAsync(Guid accountId, string oldPassword, string newPassword);
         Task<Result<Guid>> UpsertBankAccountAsync(Guid accountId, UpsertBankAccountDTO upsertBankAccount);
         Task<Result<List<PersonDTO>>> GetPeople(Guid accountId);
+        Task<Result<List<TicketOrderSummaryDTO>>> GetTravels(Guid accountId);
     }
 }
