@@ -1,4 +1,5 @@
 ﻿using AlibabaClone.Application.DTOs.AccountDTOs;
+using AlibabaClone.Application.DTOs.TransactionDTOs;
 using AlibabaClone.Application.DTOs.TransportationDTOs;
 using AlibabaClone.Application.Interfaces;
 using AlibabaClone.Application.Result;
@@ -7,6 +8,7 @@ using AlibabaClone.Domain.Aggregates.AccountsAggregates;
 using AlibabaClone.Domain.Framework.Interfaces;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountRepositories;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountsRepositories;
+using AlibabaClone.Domain.Framework.Interfaces.Repositories.TransactionRepositories;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.TransportationRepositories;
 using AutoMapper;
 using System;
@@ -24,6 +26,7 @@ namespace AlibabaClone.Application.Services
                               IBankAccountRepository bankAccountRepository,
                               IPersonRepository personRepository,
                               ITicketOrderRepository ticketOrderRepository,
+                              ITransactionRepository transactionRepository,
                               IUnitOfWork unitOfWork,
                               IMapper mapper)
         {
@@ -31,6 +34,7 @@ namespace AlibabaClone.Application.Services
             _bankAccountRepository = bankAccountRepository;
             _personRepository = personRepository;
             _ticketOrderRepository = ticketOrderRepository;
+            _transactionRepository = transactionRepository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
@@ -41,6 +45,7 @@ namespace AlibabaClone.Application.Services
         private readonly IBankAccountRepository _bankAccountRepository;
         private readonly IPersonRepository _personRepository;
         private readonly ITicketOrderRepository _ticketOrderRepository;
+        private readonly ITransactionRepository _transactionRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         #endregion
@@ -166,6 +171,17 @@ namespace AlibabaClone.Application.Services
             }
 
             return Result<List<TicketOrderSummaryDTO>>.NotFound(null);
+        }
+        #endregion
+
+        #region [ - GetAccountTransactions(Guid accountId) - ]
+        public async Task<Result<List<TransactionDTO>>> GetAccountTransactions(Guid accountId)
+        {
+            var result = await _transactionRepository.GetTransactionsByAccountIdAsync(accountId);
+            if(result != null)
+                return Result<List<TransactionDTO>>.Success(_mapper.Map<List<TransactionDTO>>(result));
+
+            return Result<List<TransactionDTO>>.NotFound(null);
         }
         #endregion
 

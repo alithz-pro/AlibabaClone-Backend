@@ -1,4 +1,5 @@
 ﻿using AlibabaClone.Application.DTOs.AccountDTOs;
+using AlibabaClone.Application.DTOs.TransactionDTOs;
 using AlibabaClone.Application.DTOs.TransportationDTOs;
 using AlibabaClone.Application.Result;
 using System;
@@ -17,5 +18,6 @@ namespace AlibabaClone.Application.Interfaces
         Task<Result<Guid>> UpsertBankAccountAsync(Guid accountId, UpsertBankAccountDTO upsertBankAccount);
         Task<Result<List<PersonDTO>>> GetPeople(Guid accountId);
         Task<Result<List<TicketOrderSummaryDTO>>> GetTravels(Guid accountId);
+        Task<Result<List<TransactionDTO>>> GetAccountTransactions(Guid accountId);
     }
 }

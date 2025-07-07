@@ -198,7 +198,30 @@ namespace AlibabaClone.WebAPI.Controllers
                 ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
                 _ => StatusCode(500, result.ErrorMessage)
             };
+        }
+        #endregion
 
+        #region [ - GetMyTransactions() - ]
+        [HttpGet("my-transactions")]
+        public async Task<IActionResult> GetMyTransactions()
+        {
+            Guid accountId = _userContext.GetUserId();
+            if (accountId == Guid.Empty) return Unauthorized();
+
+            var result = await _accountService.GetAccountTransactions(accountId);
+            if (result.IsSuccess)
+            {
+                return Ok(result.Data);
+            }
+
+            return result.Status switch
+            {
+                ResultStatus.Success => NoContent(),
+                ResultStatus.Unauthorized => Unauthorized(result.ErrorMessage),
+                ResultStatus.NotFound => NotFound(result.ErrorMessage),
+                ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
+                _ => StatusCode(500, result.ErrorMessage)
+            };
         }
         #endregion
 
