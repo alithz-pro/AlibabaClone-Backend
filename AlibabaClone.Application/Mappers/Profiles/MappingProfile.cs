@@ -1,8 +1,10 @@
 ﻿using AlibabaClone.Application.DTOs.AccountDTOs;
 using AlibabaClone.Application.DTOs.CityDTOs;
+using AlibabaClone.Application.DTOs.TransactionDTOs;
 using AlibabaClone.Application.DTOs.TransportationDTOs;
 using AlibabaClone.Domain.Aggregates.AccountsAggregates;
 using AlibabaClone.Domain.Aggregates.LocationAggregates;
+using AlibabaClone.Domain.Aggregates.TransactionAggregates;
 using AlibabaClone.Domain.Aggregates.TransportationAggregates;
 using AutoMapper;
 using System;
@@ -91,6 +93,13 @@ namespace AlibabaClone.Application.Mappers.Profiles
                 .ForMember(tos => tos.VehicleTypeId, opt => opt.MapFrom(to => to.Transportation.VehicleId))
                 .ForMember(tos => tos.VehicleName, opt => opt.MapFrom(to => to.Transportation.Vehicle.Title))
                 .ForMember(tos => tos.CompanyName, opt => opt.MapFrom(to => to.Transportation.Company.Title));
+            #endregion
+
+            #region [ - CreateMap<Transaction, TransactionDTO>() - ]
+            CreateMap<Transaction, TransactionDTO>()
+                .ForMember(dest => dest.TransactionType, opt => opt.MapFrom(src => src.TransactionType.Title));
+
+            CreateMap<TransactionDTO, Transaction>();
             #endregion
         }
     }
