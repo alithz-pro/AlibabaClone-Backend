@@ -225,6 +225,27 @@ namespace AlibabaClone.WebAPI.Controllers
         }
         #endregion
 
+        #region [ - TopUpAccount(TopUpDTO topUp) - ]
+        [HttpPost("top-up")]
+        public async Task<IActionResult> TopUpAccount(TopUpDTO topUp)
+        {
+            if (topUp.Amount <= 0) return BadRequest("Amount should be positive");
+            Guid accountId = _userContext.GetUserId();
+            if (accountId.Equals(Guid.Empty)) return Unauthorized();
+
+            var result = await _accountService.TopUpAccount(accountId, topUp);
+            if (result.IsSuccess) return Ok(result.Data);
+
+            return result.Status switch
+            {
+                ResultStatus.Unauthorized => Unauthorized(result.ErrorMessage),
+                ResultStatus.NotFound => NotFound(result.ErrorMessage),
+                ResultStatus.ValidationError => BadRequest(result.ErrorMessage),
+                _ => StatusCode(500, result.ErrorMessage)
+            };
+        }
+        #endregion
+
         #endregion
     }
 }

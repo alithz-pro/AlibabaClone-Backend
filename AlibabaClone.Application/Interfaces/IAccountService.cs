@@ -19,5 +19,6 @@ namespace AlibabaClone.Application.Interfaces
         Task<Result<List<PersonDTO>>> GetPeople(Guid accountId);
         Task<Result<List<TicketOrderSummaryDTO>>> GetTravels(Guid accountId);
         Task<Result<List<TransactionDTO>>> GetAccountTransactions(Guid accountId);
+        Task<Result<Guid>> TopUpAccount(Guid accountId, TopUpDTO topUp);
     }
 }

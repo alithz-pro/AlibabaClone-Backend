@@ -27,6 +27,7 @@ namespace AlibabaClone.Application.Services
                               IPersonRepository personRepository,
                               ITicketOrderRepository ticketOrderRepository,
                               ITransactionRepository transactionRepository,
+                              ITransactionService transactionService,
                               IUnitOfWork unitOfWork,
                               IMapper mapper)
         {
@@ -35,6 +36,7 @@ namespace AlibabaClone.Application.Services
             _personRepository = personRepository;
             _ticketOrderRepository = ticketOrderRepository;
             _transactionRepository = transactionRepository;
+            _transactionService = transactionService;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
@@ -46,6 +48,7 @@ namespace AlibabaClone.Application.Services
         private readonly IPersonRepository _personRepository;
         private readonly ITicketOrderRepository _ticketOrderRepository;
         private readonly ITransactionRepository _transactionRepository;
+        private readonly ITransactionService _transactionService;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
         #endregion
@@ -182,6 +185,21 @@ namespace AlibabaClone.Application.Services
                 return Result<List<TransactionDTO>>.Success(_mapper.Map<List<TransactionDTO>>(result));
 
             return Result<List<TransactionDTO>>.NotFound(null);
+        }
+        #endregion
+
+        #region [ - TopUpAccount(Guid accountId, TopUpDTO topUp) - ]
+        public async Task<Result<Guid>> TopUpAccount(Guid accountId, TopUpDTO topUp)
+        {
+            var account = await _accountRepository.GetByIdAsync(accountId);
+            if (account == null) return Result<Guid>.Error("Account not found");
+
+            account.Deposit(topUp.Amount);
+            _accountRepository.Update(account);
+            await _unitOfWork.SaveChangesAsync();
+            var transactionId = await _transactionService.CreateTopUpAsync(accountId, topUp);
+
+            return Result<Guid>.Success(transactionId.Data);
         }
         #endregion
 
