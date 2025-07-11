@@ -45,6 +45,9 @@ namespace AlibabaClone.Application.Result
         #region [ - Error(T data, string errorMessage) - ]
         public static Result<T> Error(T data, string errorMessage) =>
             new() { Status = ResultStatus.Error, Data = data, ErrorMessage = errorMessage };
+
+        public static Result<T> Error(string errorMessage) =>
+            new() { Status = ResultStatus.Error, ErrorMessage = errorMessage };
         #endregion
 
         #endregion
