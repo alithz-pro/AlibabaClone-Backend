@@ -11,5 +11,7 @@ namespace AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountRepositor
     {
         Task<Account> GetByPhoneNumberAsync(string phoneNumber);
         Task AddAccountRoleAsync(AccountRole accountRole);
+        Task<Account> GetByEmailAsync(string email);
+        Task<Account> GetProfileAsync(Guid accountId);
     }
 }

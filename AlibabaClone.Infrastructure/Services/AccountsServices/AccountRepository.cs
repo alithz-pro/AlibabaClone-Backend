@@ -38,6 +38,25 @@ namespace AlibabaClone.Infrastructure.Services.AccountsServices
         }
         #endregion
 
+        #region [ - GetProfileAsync(Guid accountId) - ]
+        public async Task<Account> GetProfileAsync(Guid accountId)
+        {
+            var profile = await DbContext.Accounts
+                .Include(a => a.BankAccount)
+                .Include(a => a.Person)
+                .FirstOrDefaultAsync(a => a.Id == accountId);
+
+            return profile;
+        }
+        #endregion
+
+        #region [ - GetByEmailAsync(string email) - ]
+        public async Task<Account> GetByEmailAsync(string email)
+        {
+            return await DbContext.Accounts.FirstOrDefaultAsync(a => a.Email == email);
+        }
+        #endregion
+
         #endregion
     }
 }

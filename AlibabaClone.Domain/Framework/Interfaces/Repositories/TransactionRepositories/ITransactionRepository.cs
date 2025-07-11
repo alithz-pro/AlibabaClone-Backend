@@ -9,5 +9,6 @@ namespace AlibabaClone.Domain.Framework.Interfaces.Repositories.TransactionRepos
 {
     public interface ITransactionRepository : IRepository<Transaction, Guid>
     {
+        Task<List<Transaction>> GetTransactionsByAccountIdAsync(Guid accountId);
     }
 }
