@@ -63,7 +63,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasIndex("Id")
                         .IsUnique();
 
-                    b.ToTable("BankAccount");
+                    b.ToTable("BankAccounts");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.AccountsAggregates.Account", b =>
@@ -428,7 +428,7 @@ namespace AlibabaClone.Infrastructure.Migrations
                     b.HasIndex("Title")
                         .IsUnique();
 
-                    b.ToTable("TransactionType");
+                    b.ToTable("TransactionTypes");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.Ticket", b =>
@@ -526,7 +526,7 @@ namespace AlibabaClone.Infrastructure.Migrations
 
                     b.HasIndex("TransportationId");
 
-                    b.ToTable("TicketOrder");
+                    b.ToTable("TicketOrders");
                 });
 
             modelBuilder.Entity("AlibabaClone.Domain.Aggregates.TransportationAggregates.TicketStatus", b =>

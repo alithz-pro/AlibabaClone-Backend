@@ -76,11 +76,14 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IUserContext, UserContext>();
 
 builder.Services.AddScoped<IAccountService, AccountService>();
+builder.Services.AddScoped<IPersonService, PersonService>();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
 builder.Services.AddScoped<ICityService, CityService>();
 
 builder.Services.AddScoped<ITransportationService, TransportationService>();
+
+builder.Services.AddScoped<ITransactionService, TransactionService>();
 
 #endregion
 
