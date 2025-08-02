@@ -82,8 +82,12 @@ builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<ICityService, CityService>();
 
 builder.Services.AddScoped<ITransportationService, TransportationService>();
+builder.Services.AddScoped<ITransportationLockService, TransportationLockService>();
+builder.Services.AddScoped<ITicketOrderService, TicketOrderService>();
 
 builder.Services.AddScoped<ITransactionService, TransactionService>();
+
+builder.Services.AddScoped<IPdfGenerator, IPdfGenerator>();
 
 #endregion
 
