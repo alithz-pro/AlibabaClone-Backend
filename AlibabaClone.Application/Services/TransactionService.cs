@@ -32,7 +32,7 @@ namespace AlibabaClone.Application.Services
         private readonly IMapper _mapper;
         #endregion
 
-        #region [ - Method - ]
+        #region [ - Methods - ]
 
         #region [ - CreateAsync(Guid accountId, TransactionDTO transaction) - ]
         public async Task<Result<Guid>> CreateAsync(Guid accountId, TransactionDTO transactionDTO)

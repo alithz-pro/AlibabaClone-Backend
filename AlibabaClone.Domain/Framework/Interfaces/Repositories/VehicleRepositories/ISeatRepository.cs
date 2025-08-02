@@ -9,5 +9,6 @@ namespace AlibabaClone.Domain.Framework.Interfaces.Repositories.VehicleRepositor
 {
     public interface ISeatRepository : IRepository<Seat, Guid>
     {
+        Task<List<Seat>> GetSeatsByVehicleId(Guid vehicleId);
     }
 }

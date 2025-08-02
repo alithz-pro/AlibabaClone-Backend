@@ -9,9 +9,11 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="9.0.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.2" />
+    <PackageReference Include="QuestPDF" Version="2025.7.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\AlibabaClone.Application\AlibabaClone.Application.csproj" />
     <ProjectReference Include="..\AlibabaClone.Domain\AlibabaClone.Domain.csproj" />
   </ItemGroup>
 

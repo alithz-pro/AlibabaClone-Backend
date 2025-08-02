@@ -1,6 +1,7 @@
 ﻿using AlibabaClone.Domain.Aggregates.VehicleAggregates;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.VehicleRepositories;
 using AlibabaClone.Infrastructure.Framework.Base;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +16,19 @@ namespace AlibabaClone.Infrastructure.Services.VehicleServices
     {
         #region [ - Ctor - ]
         public SeatRepository(AlibabaCloneDbContext alibabaCloneDbContext) : base(alibabaCloneDbContext) { }
+        #endregion
+
+        #region [ - Method - ]
+
+        #region [ - GetSeatsByVehicleId(Guid vehicleId) - ]
+        public async Task<List<Seat>> GetSeatsByVehicleId(Guid vehicleId)
+        {
+            return await DbSet.Include(s => s.Vehicle)
+                              .Include(s => s.Tickets).ThenInclude(t => t.Traveler)
+                              .Where(s => s.VehicleId == vehicleId).ToListAsync();
+        }
+        #endregion
+
         #endregion
     }
 }

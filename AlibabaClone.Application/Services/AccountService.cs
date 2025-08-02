@@ -5,6 +5,9 @@ using AlibabaClone.Application.Interfaces;
 using AlibabaClone.Application.Result;
 using AlibabaClone.Application.Utils;
 using AlibabaClone.Domain.Aggregates.AccountsAggregates;
+using AlibabaClone.Domain.Aggregates.TransactionAggregates;
+using AlibabaClone.Domain.Aggregates.TransportationAggregates;
+using AlibabaClone.Domain.Enums;
 using AlibabaClone.Domain.Framework.Interfaces;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountRepositories;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountsRepositories;
@@ -53,7 +56,7 @@ namespace AlibabaClone.Application.Services
         private readonly IMapper _mapper;
         #endregion
 
-        #region [ - Method - ]
+        #region [ - Methods - ]
 
         #region [ - GetProfileAsync(Guid accountId) - ]
         public async Task<Result<ProfileDTO>> GetProfileAsync(Guid accountId)
@@ -200,6 +203,34 @@ namespace AlibabaClone.Application.Services
             var transactionId = await _transactionService.CreateTopUpAsync(accountId, topUp);
 
             return Result<Guid>.Success(transactionId.Data);
+        }
+        #endregion
+
+        #region [ - PayForTicketOrderAsync(Guid accountId, TicketOrderPaymentDTO ticketOrderPayment) - ]
+        public async Task<Result<Guid>> PayForTicketOrderAsync(Guid accountId, TicketOrderPaymentDTO ticketOrderPayment)
+        {
+            var account = await _accountRepository.GetByIdAsync(accountId);
+            if (account == null) return Result<Guid>.Error("Account not found");
+
+            if (account.CurrentBalance < ticketOrderPayment.FinalAmount) return Result<Guid>.Error("Not enough money");
+            account.Withdraw(ticketOrderPayment.FinalAmount);
+            _accountRepository.Update(account);
+            await _unitOfWork.SaveChangesAsync();
+
+            TransactionDTO dto = new TransactionDTO
+            {
+                CreatedAt = DateTime.UtcNow,
+                Description = "Withdraw money to pay for ticket order: " + ticketOrderPayment.TicketOrderId,
+                BaseAmount = ticketOrderPayment.BaseAmount,
+                FinalAmount = ticketOrderPayment.FinalAmount,
+                SerialNumber = Guid.NewGuid().ToString("N"),
+                TicketOrderId = ticketOrderPayment.TicketOrderId,
+                TransactionTypeId = (int)TransactionTypeEnum.Withdraw,
+                TransactionType = TransactionTypeEnum.Withdraw.ToString(),
+                CouponId = ticketOrderPayment.CouponId,
+            };
+
+            return await _transactionService.CreateAsync(accountId, dto);
         }
         #endregion
 
