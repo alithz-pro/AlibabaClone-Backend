@@ -11,5 +11,6 @@ namespace AlibabaClone.Application.Interfaces
     public interface ITransportationService
     {
         Task<Result<IEnumerable<TransportationSearchResultDTO>>> SearchTransportationsAsync(TransportationSearchRequestDTO searchRequest);
+        Task<Result<List<TransportationSeatDTO>>> GetTransportationSeatsAsync(Guid transportationId);
     }
 }

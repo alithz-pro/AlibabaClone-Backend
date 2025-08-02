@@ -6,6 +6,8 @@ using AlibabaClone.Domain.Aggregates.AccountsAggregates;
 using AlibabaClone.Domain.Aggregates.LocationAggregates;
 using AlibabaClone.Domain.Aggregates.TransactionAggregates;
 using AlibabaClone.Domain.Aggregates.TransportationAggregates;
+using AlibabaClone.Domain.Aggregates.VehicleAggregates;
+using AlibabaClone.Domain.Enums;
 using AutoMapper;
 using System;
 using System.Collections.Generic;
@@ -100,6 +102,13 @@ namespace AlibabaClone.Application.Mappers.Profiles
                 .ForMember(dest => dest.TransactionType, opt => opt.MapFrom(src => src.TransactionType.Title));
 
             CreateMap<TransactionDTO, Transaction>();
+            #endregion
+
+            #region [ - CreateMap<Seat, TransportationSeatDTO>() - ]
+            CreateMap<Seat, TransportationSeatDTO>()
+                    .ForMember(dest => dest.IsReserved, opt => opt.MapFrom(src => src.Tickets.Any(t => t.TicketStatusId == (int)TicketStatusEnum.Reserved)))
+                    .ForMember(dest => dest.GenderId, opt => opt.MapFrom(src => src.Tickets.Any(t => t.TicketStatusId == (int)TicketStatusEnum.Reserved) ?
+                    src.Tickets.First(t => t.TicketStatusId == (int)TicketStatusEnum.Reserved).Traveler.GenderId : (short?)null));
             #endregion
         }
     }

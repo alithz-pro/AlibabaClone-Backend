@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using AlibabaClone.Application.Interfaces;
 using AlibabaClone.Application.Result;
 using AlibabaClone.Application.DTOs.TransportationDTOs;
+using AlibabaClone.Domain.Framework.Interfaces.Repositories.VehicleRepositories;
 
 namespace AlibabaClone.Application.Services
 {
@@ -24,9 +25,10 @@ namespace AlibabaClone.Application.Services
         }
         #endregion
 
-        #region [ - Props - ]
+        #region [ - Fields - ]
 
         private readonly ITransportationRepository _transportationRepository;
+        private readonly ISeatRepository _seatRepository;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
@@ -48,6 +50,25 @@ namespace AlibabaClone.Application.Services
             }
 
             return Result<IEnumerable<TransportationSearchResultDTO>>.NotFound(null);
+        }
+        #endregion
+
+        #region [ - GetTransportationSeatsAsync(Guid transportationId) - ]
+        public async Task<Result<List<TransportationSeatDTO>>> GetTransportationSeatsAsync(Guid transportationId)
+        {
+            var transportation = await _transportationRepository.GetByIdAsync(transportationId);
+            if (transportation == null)
+            {
+                return Result<List<TransportationSeatDTO>>.Error("Transportation not found");
+            }
+
+            var seats = await _seatRepository.GetSeatsByVehicleId(transportation.VehicleId);
+            if (seats == null || seats.Count != 0)
+            {
+                return Result<List<TransportationSeatDTO>>.Success(_mapper.Map<List<TransportationSeatDTO>>(seats));
+            }
+
+            return Result<List<TransportationSeatDTO>>.NotFound(null);
         }
         #endregion
 
