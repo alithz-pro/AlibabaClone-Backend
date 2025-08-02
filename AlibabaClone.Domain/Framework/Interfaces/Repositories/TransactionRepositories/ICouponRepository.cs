@@ -9,7 +9,7 @@ namespace AlibabaClone.Domain.Framework.Interfaces.Repositories.TransactionRepos
 {
     public interface ICouponRepository : IRepository<Coupon, Guid>
     {
-        Task<Coupon?> getByCodeAsync(string code);
+        Task<Coupon?> GetByCodeAsync(string code);
         Task<int> GetTotalUsagesAsync(string code);
         Task<int> GetTotalUsagesByAccountAsync(string code, Guid accountId);
     }

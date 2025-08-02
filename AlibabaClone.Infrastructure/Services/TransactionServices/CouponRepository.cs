@@ -18,11 +18,10 @@ namespace AlibabaClone.Infrastructure.Services.TransactionServices
         public CouponRepository(AlibabaCloneDbContext alibabaCloneDbContext) : base(alibabaCloneDbContext) { }
         #endregion
 
-
         #region [ - Methods - ]
 
-        #region [ - getByCodeAsync(string code) - ]
-        public async Task<Coupon?> getByCodeAsync(string code)
+        #region [ - GetByCodeAsync(string code) - ]
+        public async Task<Coupon?> GetByCodeAsync(string code)
         {
             return await DbSet.FirstOrDefaultAsync(c => c.Code == code);
         }
