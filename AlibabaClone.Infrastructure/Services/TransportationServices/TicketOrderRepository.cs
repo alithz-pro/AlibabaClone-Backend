@@ -23,7 +23,7 @@ namespace AlibabaClone.Infrastructure.Services.TransportationServices
         #region [ - Methods - ]
 
         #region [ - FindAndLoadAllDetails(Guid id) - ]
-        public async Task<TicketOrder> FindAndLoadAllDetails(Guid id)
+        public async Task<TicketOrder> FindAndLoadAllDetailsAsync(Guid id)
         {
             return await DbSet.Include(to => to.Transaction)
                               .Include(to => to.Transportation).ThenInclude(t => t.FromLocation).ThenInclude(l => l.City)

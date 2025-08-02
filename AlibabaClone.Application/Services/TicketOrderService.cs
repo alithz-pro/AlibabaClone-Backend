@@ -167,7 +167,7 @@ namespace AlibabaClone.Application.Services
             var account = await _accountRepository.GetByIdAsync(accountId);
             if (account == null) return Result<byte[]>.Error("Account not found");
 
-            var ticketOrder = await _ticketOrderRepository.FindAndLoadAllDetails(ticketOrderId);
+            var ticketOrder = await _ticketOrderRepository.FindAndLoadAllDetailsAsync(ticketOrderId);
             if (ticketOrder == null) return Result<byte[]>.Error("Transportation not found");
             if (ticketOrder.BuyerId != accountId) return Result<byte[]>.Error("Wrong Transportation");
             var data = _pdfGeneratorService.GenerateTicketsPdf(ticketOrder);

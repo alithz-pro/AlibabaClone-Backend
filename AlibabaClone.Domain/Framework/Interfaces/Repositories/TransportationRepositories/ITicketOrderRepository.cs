@@ -10,6 +10,6 @@ namespace AlibabaClone.Domain.Framework.Interfaces.Repositories.TransportationRe
     public interface ITicketOrderRepository : IRepository<TicketOrder, Guid>
     {
         Task<List<TicketOrder>> GetAllByBuyerId(Guid buyerId);
-        Task<TicketOrder> FindAndLoadAllDetails(Guid id);
+        Task<TicketOrder> FindAndLoadAllDetailsAsync(Guid id);
     }
 }
