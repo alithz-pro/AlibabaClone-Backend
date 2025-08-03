@@ -9,5 +9,6 @@ namespace AlibabaClone.Domain.Framework.Interfaces.Repositories.TransportationRe
 {
     public interface ITicketRepository : IRepository<Ticket, Guid>
     {
+        public Task<List<Ticket>> GetAllTicketsByTicketOrderId(Guid ticketOrderId);
     }
 }

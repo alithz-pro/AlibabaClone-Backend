@@ -21,6 +21,7 @@ using AlibabaClone.WebAPI.Authentication;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountsRepositories;
+using AlibabaClone.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -84,10 +85,11 @@ builder.Services.AddScoped<ICityService, CityService>();
 builder.Services.AddScoped<ITransportationService, TransportationService>();
 builder.Services.AddScoped<ITransportationLockService, TransportationLockService>();
 builder.Services.AddScoped<ITicketOrderService, TicketOrderService>();
+builder.Services.AddScoped<ICouponService, CouponService>();
 
 builder.Services.AddScoped<ITransactionService, TransactionService>();
 
-builder.Services.AddScoped<IPdfGenerator, IPdfGenerator>();
+builder.Services.AddScoped<IPdfGenerator, PdfGenerator>();
 
 #endregion
 

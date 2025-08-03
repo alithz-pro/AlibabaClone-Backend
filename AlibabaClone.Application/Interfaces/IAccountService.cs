@@ -18,6 +18,7 @@ namespace AlibabaClone.Application.Interfaces
         Task<Result<Guid>> UpsertBankAccountAsync(Guid accountId, UpsertBankAccountDTO upsertBankAccount);
         Task<Result<List<PersonDTO>>> GetPeople(Guid accountId);
         Task<Result<List<TicketOrderSummaryDTO>>> GetTravels(Guid accountId);
+        Task<Result<List<TravelerTicketDTO>>> GetTicketOrderTravelersDetails(Guid accountId, Guid ticketOrderId);
         Task<Result<List<TransactionDTO>>> GetAccountTransactions(Guid accountId);
         Task<Result<Guid>> TopUpAccount(Guid accountId, TopUpDTO topUp);
         Task<Result<Guid>> PayForTicketOrderAsync(Guid accountId, TicketOrderPaymentDTO ticketOrderPayment);

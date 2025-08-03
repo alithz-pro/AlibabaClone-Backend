@@ -8,10 +8,18 @@ namespace AlibabaClone.Application.Result
 {
     public class Result<T>
     {
-        #region [ - Props - ]
+        #region [ - Ctor - ]
+        public Result()
+        {
+
+        }
+        #endregion
+
+        #region [ - Fields - ]
         public ResultStatus Status { get; set; }
         public string? ErrorMessage { get; set; }
         public T? Data { get; set; }
+        //public bool IsSuccess => Status == ResultStatus.Success;
         #endregion
 
         #region [ - Methods - ]
@@ -48,6 +56,11 @@ namespace AlibabaClone.Application.Result
 
         public static Result<T> Error(string errorMessage) =>
             new() { Status = ResultStatus.Error, ErrorMessage = errorMessage };
+        #endregion
+
+        #region [ - Unauthorized(string? errorMessage) - ]
+        public static Result<T> Unauthorized(string? errorMessage = null) =>
+            new() { Status = ResultStatus.Unauthorized, ErrorMessage = errorMessage };
         #endregion
 
         #endregion

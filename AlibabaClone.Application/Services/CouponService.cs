@@ -44,7 +44,7 @@ namespace AlibabaClone.Application.Services
             //TODO not using try catch in service layer
             try
             {
-                coupon = await _couponRepository.getByCodeAsync(couponValidationRequest.Code);
+                coupon = await _couponRepository.GetByCodeAsync(couponValidationRequest.Code);
             }
             catch (Exception ex)
             {

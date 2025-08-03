@@ -29,6 +29,7 @@ namespace AlibabaClone.Application.Services
                               IBankAccountRepository bankAccountRepository,
                               IPersonRepository personRepository,
                               ITicketOrderRepository ticketOrderRepository,
+                              ITicketRepository ticketRepository,
                               ITransactionRepository transactionRepository,
                               ITransactionService transactionService,
                               IUnitOfWork unitOfWork,
@@ -38,6 +39,7 @@ namespace AlibabaClone.Application.Services
             _bankAccountRepository = bankAccountRepository;
             _personRepository = personRepository;
             _ticketOrderRepository = ticketOrderRepository;
+            _ticketRepository = ticketRepository;
             _transactionRepository = transactionRepository;
             _transactionService = transactionService;
             _unitOfWork = unitOfWork;
@@ -50,6 +52,7 @@ namespace AlibabaClone.Application.Services
         private readonly IBankAccountRepository _bankAccountRepository;
         private readonly IPersonRepository _personRepository;
         private readonly ITicketOrderRepository _ticketOrderRepository;
+        private readonly ITicketRepository _ticketRepository;
         private readonly ITransactionRepository _transactionRepository;
         private readonly ITransactionService _transactionService;
         private readonly IUnitOfWork _unitOfWork;
@@ -177,6 +180,24 @@ namespace AlibabaClone.Application.Services
             }
 
             return Result<List<TicketOrderSummaryDTO>>.NotFound(null);
+        }
+        #endregion
+
+        #region [ - GetTicketOrderTravelersDetails(Guid accountId, Guid ticketOrderId) - ]
+        public async Task<Result<List<TravelerTicketDTO>>> GetTicketOrderTravelersDetails(Guid accountId, Guid ticketOrderId)
+        {
+            var result = await _ticketRepository.GetAllTicketsByTicketOrderId(ticketOrderId);
+            if (result != null)
+            {
+                if (result.Count > 0 && result.First().TicketOrder.BuyerId != accountId)
+                {
+                    return Result<List<TravelerTicketDTO>>.Unauthorized(null);
+                }
+
+                return Result<List<TravelerTicketDTO>>.Success(_mapper.Map<List<TravelerTicketDTO>>(result));
+            }
+
+            return Result<List<TravelerTicketDTO>>.NotFound(null);
         }
         #endregion
 
