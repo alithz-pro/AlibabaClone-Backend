@@ -1,31 +1,34 @@
+using AlibabaClone.Application.Interfaces;
+using AlibabaClone.Application.Mappers.Profiles;
+using AlibabaClone.Application.Services;
+using AlibabaClone.Domain.Framework.Interfaces;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountRepositories;
+using AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountsRepositories;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.CompanyRepositories;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.LocationRepositories;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.TransactionRepositories;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.TransportationRepositories;
 using AlibabaClone.Domain.Framework.Interfaces.Repositories.VehicleRepositories;
-using AlibabaClone.Domain.Framework.Interfaces;
 using AlibabaClone.Infrastructure;
 using AlibabaClone.Infrastructure.Framework.Base;
+using AlibabaClone.Infrastructure.Services;
 using AlibabaClone.Infrastructure.Services.AccountsServices;
 using AlibabaClone.Infrastructure.Services.CompanyServices;
 using AlibabaClone.Infrastructure.Services.LocationServices;
 using AlibabaClone.Infrastructure.Services.TransactionServices;
 using AlibabaClone.Infrastructure.Services.TransportationServices;
 using AlibabaClone.Infrastructure.Services.VehicleServices;
-using Microsoft.EntityFrameworkCore;
-using AlibabaClone.Application.Mappers.Profiles;
-using AlibabaClone.Application.Interfaces;
-using AlibabaClone.Application.Services;
+using AlibabaClone.Infrastructure.Seeders;
 using AlibabaClone.WebAPI.Authentication;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using QuestPDF.Infrastructure;
 using System.Text;
-using AlibabaClone.Domain.Framework.Interfaces.Repositories.AccountsRepositories;
-using AlibabaClone.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+QuestPDF.Settings.License = LicenseType.Community;
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -33,7 +36,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<AlibabaCloneDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("Development-3")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Development")));
 
 #region [ - Repositories - ]
 
@@ -136,6 +139,14 @@ builder.Services.AddAuthorization();
 #endregion
 
 var app = builder.Build();
+
+//// Seed the database
+//using (var scope = app.Services.CreateScope())
+//{
+//    var dbContext = scope.ServiceProvider.GetRequiredService<AlibabaCloneDbContext>();
+//    await DbInitializer.SeedAsync(dbContext);
+//}
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
